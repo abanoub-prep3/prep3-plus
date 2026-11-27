@@ -1,5 +1,5 @@
 // Prep 3 Plus service worker: full offline app after first load.
-var V = 'prep3-v4';
+var V = 'prep3-v5';
 var CORE = [
   './',
   'index.html',
@@ -33,6 +33,8 @@ self.addEventListener('fetch', function (e) {
     }));
     return;
   }
+  // Never cache the sign-in handoff page or anything carrying a one-time sign-in code.
+  if (u.pathname.indexOf('applink') >= 0 || u.search.indexOf('oobCode') >= 0) return;
   // Same origin (the app itself): network-first so updates arrive, cache fallback offline.
   if (u.origin === location.origin) {
     e.respondWith(fetch(e.request).then(function (n) {
