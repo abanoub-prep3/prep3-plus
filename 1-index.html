@@ -140,7 +140,7 @@ function cur(el){
  el.appendChild($('<div class="card"><b>'+s.n+'</b><div class="sub">'+dn+' من '+u.length+'</div><div class="bar"><i style="width:'+(u.length?dn/u.length*100:0)+'%"></i></div></div>'));
  if(!u.length)el.appendChild($('<div class="sub">ضيف دروس المادة دي من كتابك.</div>'));
  u.forEach(function(x){var k=s.id+'|'+x,d=S.units[k];var r=$('<div class="row'+(d?' done':'')+'"><span class="box">'+(d?'✓':'')+'</span><span class="tx" dir="auto">'+esc(x)+'</span>'+(s.u.indexOf(x)<0?'<button class="x">×</button>':'')+'</div>');
-  r.onclick=function(){S.units[k]=!d;award(d?-5:5);save();render()};
+  r.onclick=function(){S.units[k]=!d;S.rd=S.rd||{};if(d)delete S.rd[k];else S.rd[k]={t:Date.now(),st:0};award(d?-5:5);save();render()};
   var xb=r.querySelector('.x');if(xb)xb.onclick=function(e){e.stopPropagation();S.custom[s.id]=S.custom[s.id].filter(function(y){return y!==x});delete S.units[k];save();render()};
   el.appendChild(r)});
  var a=$('<div class="add"><input placeholder="ضيف درس أو وحدة من كتابك"><button class="btn primary">إضافة</button></div>');
@@ -1545,6 +1545,96 @@ QU["Complète: Je ___ du football."]='fr1';
 QU["Futur proche: Demain, je ___ manger au restaurant."]='fr1';
 QU["Pour la météo, on dit: Il ___ chaud."]='fr1';
 QU["Que veut dire « nuage » en arabe ?"]='fr1';
+QS.push(['en',"What was Omar's challenge in \"See through Their Eyes\"?","To help new students feel welcome at school","To make the break time longer","To draw a school map only","To ask new students questions"],
+['en',"What did Omar do first to understand the new student Karim?","He spent a day with Karim and watched him","He designed a solution","He asked the teacher","He talked to his friends"],
+['en',"How did Karim feel on his first days at school?","Nervous and confused","Excited","Confident","Angry"],
+['en',"What did Omar learn at the end of the story?","Good design starts with real people and real feelings","Design is hard for some people","People don't want help","We can't design solutions"],
+['en',"What did Omar's teacher tell him to do first?","See through their eyes","Draw a map","Write a report","Ask the principal"],
+['en',"Which idea did Omar's group create for new students?","A \"Welcome Buddy\" plan","A new uniform","A longer school day","A school bus"],
+['en',"In \"The Impact of Growth\": Farmers work in the field of ___ to grow food.","agriculture","industry","trade","design"],
+['en',"In \"The Impact of Growth\": After a long day's work, he decided to ___ the job and find another one.","quit","join","enjoy","build"],
+['en',"She is ___ to her studies and does her homework on time.","dedicated","lazy","late","angry"],
+['en',"I ___ my friends. I always ask them for advice.","trust","teach","copy","blame"],
+['en',"True or False: Zeina smiled because the garden was full of green plants and colors.","True","False","Not mentioned","Maybe"],
+['en',"True or False: The biggest change happened only in the garden.","False","True","Not mentioned","Maybe"],
+['en',"True or False: Students became more respectful to the environment.","True","False","Not mentioned","Maybe"],
+['en',"True or False: Amal wasn't interested in the garden project.","False","True","Not mentioned","Maybe"],
+['en',"What did Nancy discover in the garden project?","A love for growing food, and she wanted to study agriculture","A love for painting","A love for football","A love for music"],
+['en',"How did Noha help the school garden?","Her signs and drawings made it beautiful","She watered the plants","She grew vegetables","She cleaned the street"],
+['en',"What did Zeina realize about honesty?","Being honest with others and yourself helps people trust you","Honesty is not important","Leaders must pretend to be perfect","Weak people are honest"],
+['en',"According to the dialog \"Learning About Design Thinking\", what is the FIRST step?","Understand the users and what they need","Test the idea","Make a prototype","Fix the problem"],
+['en',"In design thinking, what comes after understanding the users?","Think of many ideas (brainstorm)","Test it","Sell it","Stop"],
+['en',"What is a prototype?","A simple model or drawing of an idea","A final product in the shop","A kind of test","A user's problem"],
+['en',"Design thinking is a process where you ___ your prototype many times.","improve","hide","forget","sell"],
+['en',"What do you do at the end of the design thinking steps in the dialog?","Test it, ask people what they think, then fix it","Throw it away","Sell it","Start a new project"],
+['en',"In the dialog, what does \"brainstorm\" mean?","Coming up with many creative ideas","Testing a prototype","Writing a report","Talking to a teacher"],
+['en',"In the role-play, what should you do if the prototype doesn't work?","Improve it and try again","Stop forever","Hide it","Blame the users"],
+['en',"The life skill in \"The Impact of Growth\" is:","Self-Awareness","Teamwork","Leadership","Creativity"],
+['en',"Unit 5 of the English book is called:","Design Thinking","Screen Time","Personal Identity","Artificial Intelligence"]);
+QU["What was Omar's challenge in \"See through Their Eyes\"?"]='en5';
+QU["What did Omar do first to understand the new student Karim?"]='en5';
+QU["How did Karim feel on his first days at school?"]='en5';
+QU["What did Omar learn at the end of the story?"]='en5';
+QU["What did Omar's teacher tell him to do first?"]='en5';
+QU["Which idea did Omar's group create for new students?"]='en5';
+QU["In \"The Impact of Growth\": Farmers work in the field of ___ to grow food."]='en5';
+QU["In \"The Impact of Growth\": After a long day's work, he decided to ___ the job and find another one."]='en5';
+QU["She is ___ to her studies and does her homework on time."]='en5';
+QU["I ___ my friends. I always ask them for advice."]='en5';
+QU["True or False: Zeina smiled because the garden was full of green plants and colors."]='en5';
+QU["True or False: The biggest change happened only in the garden."]='en5';
+QU["True or False: Students became more respectful to the environment."]='en5';
+QU["True or False: Amal wasn't interested in the garden project."]='en5';
+QU["What did Nancy discover in the garden project?"]='en5';
+QU["How did Noha help the school garden?"]='en5';
+QU["What did Zeina realize about honesty?"]='en5';
+QU["According to the dialog \"Learning About Design Thinking\", what is the FIRST step?"]='en5';
+QU["In design thinking, what comes after understanding the users?"]='en5';
+QU["What is a prototype?"]='en5';
+QU["Design thinking is a process where you ___ your prototype many times."]='en5';
+QU["What do you do at the end of the design thinking steps in the dialog?"]='en5';
+QU["In the dialog, what does \"brainstorm\" mean?"]='en5';
+QU["In the role-play, what should you do if the prototype doesn't work?"]='en5';
+QU["The life skill in \"The Impact of Growth\" is:"]='en5';
+QU["Unit 5 of the English book is called:"]='en5';
+QS.push(['en',"Complete: In my point of ___, Egypt is the best. (define, practical, view)","view","define","practical","solution"],
+['en',"Complete: Ali's solutions were ___. He could solve the problem. (define, practical, view)","practical","define","view","empty"],
+['en',"Complete: To ___ means to clearly state the problem you want to solve. (define, practical, view)","define","practical","view","hide"],
+['en',"Choose: ___ hesitate. Trust your abilities.","Don't","Aren't","Doesn't","Isn't"],
+['en',"Choose: ___ your time and effort.","Save","Saving","To save","Saves"],
+['en',"Choose: My grandpa ___ aged 82.","dies","die","dying","died"]);
+QU["Complete: In my point of ___, Egypt is the best. (define, practical, view)"]='en5';
+QU["Complete: Ali's solutions were ___. He could solve the problem. (define, practical, view)"]='en5';
+QU["Complete: To ___ means to clearly state the problem you want to solve. (define, practical, view)"]='en5';
+QU["Choose: ___ hesitate. Trust your abilities."]='en5';
+QU["Choose: ___ your time and effort."]='en5';
+QU["Choose: My grandpa ___ aged 82."]='en5';
+QS.push(['en',"Knowing or noticing something means being ___.","aware","moral","various","critical"],
+['en',"\"In a careful and thoughtful way, not just accepting things as they are\" means:","critically","empathy","spark","various"],
+['en',"To start or cause something to happen is to ___.","spark","moral","aware","empathy"],
+['en',"The word ___ is related to what is right or wrong in behavior.","moral","aware","various","spark"],
+['en',"The ability to understand and share someone else's feelings is called:","empathy","spark","various","moral"],
+['en',"\"Different kinds or types; many and not the same\" means:","various","aware","moral","empathy"],
+['en',"Unit 6 of the English book is called:","Why Do We Like Stories?","Design Thinking","Screen Time","Personal Identity"],
+['en',"According to \"Stories shape our Thinking\", what do we develop as we read about different points of view?","Empathy","Fear","Anger","Boredom"],
+['en',"According to the text, stories help us learn that problems can have ___.","more than one solution","no solution","only one solution","an easy solution"],
+['en',"According to the text, why do we often remember lessons better in stories?","Because the lessons are part of a story","Because stories are short","Because stories are free","Because stories have pictures"],
+['en',"Which kinds of problems can stories help us explore, according to the text?","Emotional, social, or moral problems","Only math problems","Only money problems","Only health problems"],
+['en',"The text says reading stories is not just fun; it is also:","A powerful way to become wiser and more aware of the world","A way to save money","A way to sleep","A way to avoid school"],
+['en',"The story elements listed in the Unit 6 learning outcomes are:","Setting, conflict, climax, solution","Title, price, page, cover","Noun, verb, adjective, adverb","Past, present, future, perfect"]);
+QU["Knowing or noticing something means being ___."]='en6';
+QU["\"In a careful and thoughtful way, not just accepting things as they are\" means:"]='en6';
+QU["To start or cause something to happen is to ___."]='en6';
+QU["The word ___ is related to what is right or wrong in behavior."]='en6';
+QU["The ability to understand and share someone else's feelings is called:"]='en6';
+QU["\"Different kinds or types; many and not the same\" means:"]='en6';
+QU["Unit 6 of the English book is called:"]='en6';
+QU["According to \"Stories shape our Thinking\", what do we develop as we read about different points of view?"]='en6';
+QU["According to the text, stories help us learn that problems can have ___."]='en6';
+QU["According to the text, why do we often remember lessons better in stories?"]='en6';
+QU["Which kinds of problems can stories help us explore, according to the text?"]='en6';
+QU["The text says reading stories is not just fun; it is also:"]='en6';
+QU["The story elements listed in the Unit 6 learning outcomes are:"]='en6';
 QU["Choose: I ___ English since I was six."]="en1";
 QU["Choose: The lesson ___ by the teacher."]="en1";
 QU["Choose: The visitors have ___."]="en1";
@@ -1763,9 +1853,847 @@ QU["وصل ماجلان عبر المحيط الهادي إلى جزر:"]="ss3";
 QU["عاد رفاق ماجلان إلى إسبانيا عام:"]="ss3";
 QU["قدمت رحلة ماجلان دليلا عمليا على:"]="ss3";
 QU["أول رحلة بحرية حول العالم حققها:"]="ss3";
-var UN=[['ss3','الدراسات الاجتماعية · الوحدة 1 · الدرس 3: الكشوف الجغرافية لقارات العالم الجديد'],['ss2','الدراسات الاجتماعية · الوحدة 1 · الدرس 2: الحضارات القديمة في الأمريكتين'],['ss1','الدراسات الاجتماعية · الوحدة 1 · الدرس 1: موقع ومظاهر سطح قارات العالم الجديد'],['en1','English · Unit 1: Personal Identity'],['en2','English · Unit 2: Communication with Family and Friends'],['fr1','Français · Précis grammatical et lexique (annexes du manuel)'],['sc1','Science · Unit 1: Chemical Reactions and Their Environmental Impacts'],['su2','Science · Unit 2: Electricity and Magnetism (Lesson 1 and 2 so far)'],['m1','Math · Unit 1: Numbers and Operations'],['m2','Math · Unit 2: Algebra'],['m3','Math · Unit 3: Geometry'],['m4','Math · Unit 4: Statistics'],['ic1','ICT · Unit 1: AI and Programming Languages'],['ic2','ICT · Unit 2: AI and Cybersecurity']];
+var UN=[['ss3','الدراسات الاجتماعية · الوحدة 1 · الدرس 3: الكشوف الجغرافية لقارات العالم الجديد'],['ss2','الدراسات الاجتماعية · الوحدة 1 · الدرس 2: الحضارات القديمة في الأمريكتين'],['ss1','الدراسات الاجتماعية · الوحدة 1 · الدرس 1: موقع ومظاهر سطح قارات العالم الجديد'],['en1','English · Unit 1: Personal Identity'],['en2','English · Unit 2: Communication with Family and Friends'],['en5','English · Unit 5: Design Thinking'],['en6','English · Unit 6: Why Do We Like Stories?'],['fr1','Français · Précis grammatical et lexique (annexes du manuel)'],['sc1','Science · Unit 1: Chemical Reactions and Their Environmental Impacts'],['su2','Science · Unit 2: Electricity and Magnetism (Lessons 1 to 3)'],['su3','Science · Unit 3: Variation of Traits in Living Organisms (Lessons 1 and 2)'],['su4','Science · Unit 4: Dating Planet Earth (Lessons 1 and 2)'],['m1','Math · Unit 1: Numbers and Operations'],['m2','Math · Unit 2: Algebra'],['m3','Math · Unit 3: Geometry'],['m4','Math · Unit 4: Statistics'],['ic1','ICT · Unit 1: AI and Programming Languages'],['ic2','ICT · Unit 2: AI and Cybersecurity']];
 var QL={"Simplify: 5² × 5⁶": "L:m1a", "Simplify: 2³ × 2⁴": "L:m1a", "Simplify: 5⁸ ÷ 5⁵": "L:m1a", "Simplify: 3² × 3⁶": "L:m1a", "Solve: 2^(x+4) = 2^9": "L:m1b", "Solve: 4^x = 256": "L:m1b", "Solve: 5^x = 3125": "L:m1b", "Simplify: 5² × 5³": "L:m1a", "Simplify: (3y)²": "L:m1a", "Simplify: 3⁴ × 3⁵": "L:m1a", "Solve: 3^(x+2) = 3^5": "L:m1b", "Find the value of (6²)²": "L:m1a", "Simplify: 2⁵ × 2²": "L:m1a", "Simplify: (3y)³": "L:m1a", "What is the value of 2⁰?": "L:m1a", "What is the value of 5⁰?": "L:m1a", "Simplify: 7⁹ ÷ 7⁴": "L:m1a", "Find the value of (2³)²": "L:m1a", "Solve: 5^(x+3) = 5^7": "L:m1b", "Solve: 5^x = 15625": "L:m1b", "Find the value of (4²)²": "L:m1a", "Solve: 2^(x+2) = 2^6": "L:m1b", "Solve: 7^x = 16807": "L:m1b", "Simplify: 10² × 10³": "L:m1a", "Solve: 3^x = 729": "L:m1b", "Find the value of (10²)³": "L:m1a", "Solve: 4^x = 16": "L:m1b", "Simplify: 3³ × 3⁴": "L:m1a", "Solve: 2^x = 64": "L:m1b", "Simplify: 3³ × 3³": "L:m1a", "What is the value of 9⁰?": "L:m1a", "What is the value of 3⁰?": "L:m1a", "Find the value of (3²)³": "L:m1a", "Simplify: 3⁶ × 3²": "L:m1a", "Solve: 4^x = 4096": "L:m1b", "Simplify: 5³ × 5⁴": "L:m1a", "Simplify: (10y)³": "L:m1a", "Simplify: 7⁹ ÷ 7⁷": "L:m1a", "Solve: 5^x = 625": "L:m1b", "Solve: 3^x = 27": "L:m1b", "Simplify: (2y)³": "L:m1a", "Solve: 3^(x+2) = 3^6": "L:m1b", "Simplify: 5⁴ × 5⁵": "L:m1a", "Simplify: 10⁶ ÷ 10²": "L:m1a", "Find the value of (2⁴)²": "L:m1a", "Simplify: 5⁷ ÷ 5³": "L:m1a", "Simplify: 2² × 2⁶": "L:m1a", "Simplify: 2⁸ ÷ 2⁵": "L:m1a", "Simplify: 11³ × 11³": "L:m1a", "Solve: 2^x = 16": "L:m1b", "Simplify: 7³ × 7⁴": "L:m1a", "Simplify: 2⁶ ÷ 2²": "L:m1a", "Simplify: (4y)²": "L:m1a", "Simplify: 3⁹ ÷ 3⁴": "L:m1a", "Simplify: (x⁶)²": "L:m1a", "Solve: 6^x = 1296": "L:m1b", "Simplify: 10⁹ ÷ 10⁷": "L:m1a", "Simplify: 3² × 3³": "L:m1a", "Simplify: 5¹⁰ ÷ 5⁶": "L:m1a", "Solve: 2^x = 32": "L:m1b", "Simplify: 7⁸ ÷ 7⁵": "L:m1a", "Solve: 10^x = 10000": "L:m1b", "What is the value of 100⁰?": "L:m1a", "Simplify: 5⁶ ÷ 5²": "L:m1a", "Simplify: (x⁷)²": "L:m1a", "Find the value of (3¹)³": "L:m1a", "Solve: 2^(x+2) = 2^5": "L:m1b", "What is the value of 12⁰?": "L:m1a", "Simplify: 2³ × 2³": "L:m1a", "What is the value of 7⁰?": "L:m1a", "Simplify: 10⁸ ÷ 10⁵": "L:m1a", "Simplify: (x⁴)³": "L:m1a", "Simplify: 11³ × 11⁴": "L:m1a", "Simplify: 7² × 7³": "L:m1a", "Find the value of (2²)⁴": "L:m1a", "Solve: 7^x = 49": "L:m1b", "Solve: 6^x = 7776": "L:m1b", "Simplify: (x²)⁵": "L:m1a", "Simplify: 11² × 11⁶": "L:m1a", "Simplify: 5⁵ × 5²": "L:m1a", "Simplify: 3⁶ ÷ 3²": "L:m1a", "Simplify: 2² × 2³": "L:m1a", "Simplify: 7³ × 7³": "L:m1a", "Simplify: 5⁹ ÷ 5⁴": "L:m1a", "Find the value of (2⁵)²": "L:m1a", "Solve: 3^x = 243": "L:m1b", "Simplify: 10⁶ × 10²": "L:m1a", "Simplify: (5y)²": "L:m1a", "Simplify: 3⁹ ÷ 3⁷": "L:m1a", "Simplify: 7⁶ × 7²": "L:m1a", "Simplify: 7¹⁰ ÷ 7⁶": "L:m1a", "Find the value of (3²)²": "L:m1a", "Simplify: 2⁴ × 2⁵": "L:m1a", "Solve: 3^(x+4) = 3^9": "L:m1b", "What is the value of 10⁰?": "L:m1a", "Simplify: (x²)⁷": "L:m1a", "Simplify: 2⁶ × 2²": "L:m1a", "Solve: 6^x = 216": "L:m1b", "Simplify: (x³)³": "L:m1a", "Simplify: 2⁷ ÷ 2³": "L:m1a", "Solve: 6^x = 36": "L:m1b", "Simplify: 10¹⁰ ÷ 10⁶": "L:m1a", "Solve: 3^(x+3) = 3^7": "L:m1b", "Simplify: (x³)⁴": "L:m1a", "Solve: 10^x = 100": "L:m1b", "Simplify: 10⁷ ÷ 10³": "L:m1a", "Solve: 4^x = 1024": "L:m1b", "Simplify: 5⁹ ÷ 5⁷": "L:m1a", "Simplify: (x⁵)²": "L:m1a", "Simplify: 3⁵ × 3²": "L:m1a", "Solve: 5^(x+2) = 5^6": "L:m1b", "Simplify: 10³ × 10³": "L:m1a", "Solve: 2^(x+3) = 2^7": "L:m1b", "Simplify: 2⁹ ÷ 2⁷": "L:m1a", "Simplify: 11⁵ × 11²": "L:m1a", "Simplify: 5⁶ × 5²": "L:m1a", "Simplify: (x²)³": "L:m1a", "Solve: 5^(x+2) = 5^5": "L:m1b", "Simplify: 11⁶ × 11²": "L:m1a", "Solve: 7^x = 2401": "L:m1b", "Solve: 10^x = 1000": "L:m1b", "Solve: 3^x = 81": "L:m1b", "Simplify: 10⁵ × 10²": "L:m1a", "Simplify: 3⁸ ÷ 3⁵": "L:m1a", "Simplify: (2y)⁴": "L:m1a", "Simplify: 3¹⁰ ÷ 3⁶": "L:m1a", "Simplify: (x⁴)⁴": "L:m1a", "Simplify: 7⁷ ÷ 7³": "L:m1a", "Find the value of (2²)³": "L:m1a", "Solve: 5^(x+4) = 5^9": "L:m1b", "Simplify: 10⁹ ÷ 10⁴": "L:m1a", "Simplify: 7⁴ × 7⁵": "L:m1a", "Solve: 5^x = 25": "L:m1b", "Simplify: 7⁵ × 7²": "L:m1a", "Simplify: 10² × 10⁶": "L:m1a", "Solve: 5^x = 125": "L:m1b", "Simplify: 7⁶ ÷ 7²": "L:m1a", "Simplify: 10⁴ × 10⁵": "L:m1a", "Simplify: 2¹⁰ ÷ 2⁶": "L:m1a", "Solve: 7^x = 343": "L:m1b", "Simplify: 11² × 11³": "L:m1a", "Simplify: 2⁹ ÷ 2⁴": "L:m1a", "Simplify: 5³ × 5³": "L:m1a", "Solve: 4^x = 64": "L:m1b", "Simplify: 10³ × 10⁴": "L:m1a", "Simplify: 3⁷ ÷ 3³": "L:m1a", "Simplify: 11⁴ × 11⁵": "L:m1a", "Simplify: 7² × 7⁶": "L:m1a", "Find the value of (5²)²": "L:m1a", "True or false: Algorithm Design involves developing specific and ordered steps to solve the problem.": "L:ic1a", "True or false: In Python, the int() function is used to convert text into integers.": "L:ic1c", "True or false: The input() function is used to display results and outputs on the screen.": "L:ic1c", "True or false: The range(1, 6) function in Python generates the numbers 1, 2, 3, 4, 5, and 6.": "L:ic1c", "True or false: An algorithm is a set of ordered and logical steps for solving a specific problem.": "L:ic1a", "True or false: The oval shape in a flowchart is used for calculations.": "L:ic1a", "True or false: Sequential algorithms depend on each step following the previous one.": "L:ic1a", "True or false: The if statement in programming is used only in iterative algorithms.": "L:ic1a", "True or false: The rectangle in a flowchart represents calculations or fixed steps.": "L:ic1a", "True or false: Iterative algorithms perform an operation only once.": "L:ic1a", "True or false: Search algorithms are used to find a specific element within a set of data.": "L:ic1a", "True or false: The sort() function in Python is used to reverse the order of a list of numbers.": "L:ic1b", "True or false: Artificial intelligence algorithms depend on fixed, predefined steps.": "L:ic1a", "True or false: The parallelogram in a flowchart is used for input and output.": "L:ic1a", "True or false: A conditional algorithm is like reading a book from the first page to the last.": "L:ic1a", "True or false: The diamond shape in a flowchart is used to make decisions (conditions).": "L:ic1a", "True or false: Both double quotes \" \" and single quotes ‘ , can be used to define a string.": "L:ic1b", "True or false: The len() function is used to calculate the number of characters in a string.": "L:ic1b", "True or false: Negative numbers can be used to access characters from the end of a string.": "L:ic1b", "True or false: text[-1] returns the last character in a string.": "L:ic1b", "True or false: A for loop can be used to iterate through all characters of a string one by one.": "L:ic1a", "True or false: Searching inside a text using the in operator returns either True or False.": "L:ic1b", "True or false: A List is an ordered collection of values inside square brackets [ ].": "L:ic1b", "True or false: A list can contain any data type (numbers, text, etc.).": "L:ic1b", "True or false: Lists are mutable, meaning elements can be added or removed.": "L:ic1b", "True or false: The append() method is used to add a new item to the end of a list.": "L:ic1b", "True or false: The remove() method is used to delete a specific item from a list.": "L:ic1b", "True or false: A string can be converted into a list of characters using the list( ) function.": "L:ic1b", "True or false: Break can be used inside a loop to terminate it as soon as a condition is met.": "L:ic1a", "True or false: A function is a set of code instructions written once and used multiple times.": "L:ic1c", "True or false: Parameters are values returned by a function after it is executed.": "L:ic1c", "True or false: The keyword def is used to define a function in Python.": "L:ic1c", "True or false: A function can contain a maximum of only one parameter.": "L:ic1c", "True or false: In the code def circle_area(radius):, radius is the name of the function.": "L:ic1c", "True or false: Parameter values can be changed on each function call to produce different results.": "L:ic1c", "True or false: Functions help avoid code repetition and organize the program.": "L:ic1c", "True or false: You can use return more than once inside the same function.": "L:ic1c", "True or false: Parameters are written inside parentheses () when defining a function.": "L:ic1c", "True or false: The function add_numbers(a, b) can be called using add_numbers(3) only.": "L:ic1c", "True or false: Using functions makes code easier to understand and maintain.": "L:ic1c", "True or false: When the user enters text instead of a number in int(input()), a ValueError occurs.": "L:ic1d", "True or false: The keyword try is used to attempt to run code that might cause an error.": "L:ic1d", "True or false: The code inside except is executed only if no error occurs in try.": "L:ic1d", "True or false: Division by zero in Python produces a ZeroDivisionError.": "L:ic1d", "True or false: try and except are used to make the program stop when an error occurs.": "L:ic1d", "True or false: except can be used without try in the same program.": "L:ic1d", "True or false: The type of error can be specified after except, as in except ValueError:.": "L:ic1d", "True or false: except: without a specified error type handles all kinds of errors.": "L:ic1d", "True or false: break inside try ends the while loop once the input succeeds.": "L:ic1a", "True or false: The program stops automatically when an error occurs if we do not use try and except.": "L:ic1d", "True or false: ValueError occurs only when dividing by zero.": "L:ic1d", "True or false: try and except can be used inside functions.": "L:ic1c", "True or false: The following code is correct: try: print(10/0) except: print(\"Error\").": "L:ic1d", "True or false: ZeroDivisionError occurs when the user enters a word instead of a number.": "L:ic1d", "True or false: The message inside except is displayed to the user instead of the default error message.": "L:ic1d", "True or false: int(\"123\") produces a ValueError.": "L:ic1d", "True or false: try must contain only a single line of code.": "L:ic1d", "What is the unit used to measure electric current intensity?": "L:su2a", "Which instrument measures electric current intensity, and how is it connected?": "L:su2a", "Which instrument measures the potential difference between two points, and how is it connected?": "L:su2a", "The unit of potential difference, the volt, is equivalent to:": "L:su2a", "The unit of electric current intensity, the ampere, is equivalent to:": "L:su2a", "What is the unit of electric resistance?": "L:su2a", "Which instrument is used to measure the resistance of an electrical component?": "L:su2a", "By convention, electric current flows in a circuit from:": "L:su2a", "Which way do the free electrons flow through the circuit?": "L:su2a", "Electric current intensity is the quantity of electric charge that passes through a cross-section of a conductor:": "L:su2a", "The potential difference between two points is the work done to move:": "L:su2a", "The total work done by an electric source to move one coulomb of charge through the whole circuit is called:": "L:su2a", "Which of these is a direct-voltage source?": "L:su2a", "Which of these is an alternating-voltage source?": "L:su2a", "When identical cells are connected in series, the emf of the battery equals:": "L:su2a", "When identical cells are connected in parallel, the emf of the battery equals:": "L:su2a", "In a torch, the cells are connected in:": "L:su2a", "Some power banks contain cells connected in parallel so that:": "L:su2a", "A circuit has 3 identical cells in series, each with an emf of 3 V. The potential difference across the bulb is:": "L:su2a", "No electric current flows between two points in a circuit if:": "L:su2a", "Two things are required for electric current to flow in a circuit. They are:": "L:su2a", "The flow of electric charges through a conductor is called:": "L:su2a", "The opposition that electric charges meet as they move through a conductor is called:": "L:su2a", "A rheostat is:": "L:su2a", "At a given temperature, the resistance of a wire increases when its length:": "L:su2a", "At a given temperature, the resistance of a wire increases when its cross-sectional area (thickness):": "L:su2a", "In an incandescent bulb, the filament has a much greater resistance than the connecting wires because it is:": "L:su2a", "If 10 coulombs of charge pass through a cross-section of a conductor in 2 seconds, the current intensity is:": "L:su2a", "If 20 joules of work are done to move 4 coulombs between two points, the potential difference is:": "L:su2a", "Turning the volume knob of a radio changes the sound volume because it changes:": "L:su2a", "Which statement about the emf and the battery terminal potential difference is correct in the book's explanation?": "L:su2a", "Ohm's Law says that the current through a fixed resistor is directly proportional to:": "L:su2b", "Which equation expresses Ohm's Law?": "L:su2b", "A metallic wire has a resistance of 2 ohms and the potential difference across it is 6 V. The current intensity is:": "L:su2b", "A resistor of 5 ohms carries a current of 2 A. The potential difference across it is:": "L:su2b", "A potential difference of 12 V across a resistor gives a current of 3 A. The resistance is:": "L:su2b", "The graph of current intensity against potential difference for a fixed resistor is:": "L:su2b", "In the experiment to verify Ohm's Law, the independent variable is:": "L:su2b", "In the experiment to verify Ohm's Law, the dependent variable is:": "L:su2b", "At the start of the Ohm's Law experiment, the rheostat is set to its maximum value in order to:": "L:su2b", "In the Ohm's Law circuit, the voltmeter is connected:": "L:su2b", "Three identical resistors in series are connected to a 12 V source and the current is 2 A. The total resistance is:": "L:su2b", "Three identical resistors in series have a total resistance of 6 ohms. Each resistor is:": "L:su2b", "What does a pacemaker do when the heartbeat becomes irregular?": "L:su2a", "Electric power is:": "L:su2b", "The unit of electric power is the:": "L:su2b", "One watt is equivalent to:": "L:su2b", "A 9 W LED bulb consumes how much electric energy in one second?": "L:su2b", "Electric energy in joules equals:": "L:su2b", "1 kilowatt-hour equals:": "L:su2b", "The green arrow marked (A) on an energy efficiency label means the appliance has:": "L:su2b", "A 20 W bulb, in kilowatts, is:": "L:su2b", "A 12 W LED bulb works 12 hours a day for 30 days (360 h). The energy it uses is:": "L:su2b", "A 20 W CFL bulb works 360 hours a month. At 1.55 pounds per kW.h the monthly cost is about:": "L:su2b", "A 12 W LED bulb works 360 hours a month. At 1.55 pounds per kW.h the monthly cost is about:": "L:su2b", "Four identical cells in series give a total emf of 6 V. If they are all connected in parallel, the emf is:": "L:su2a", "Consumption cost of an appliance equals:": "L:su2b", "How many main steps of computational thinking does the book list?": "L:ic1b", "How many steps for solving a problem does the book list?": "L:ic1b", "Which step comes right after developing the solution steps (the algorithm)?": "L:ic1a", "Why does int() fail on the text 'five'?": "L:ic1d", "The types of algorithms listed in the Lesson 2 summary are:": "L:ic1a", "Algorithm = ?": "L:ic1a", "Solve: 3^(x+1) = 81": "L:m1b", "Solve: 2^(x-7) = 1/32": "L:m1b", "Solve: (2/3)^(x+2) = 27/8": "L:m1b", "Solve: 9^(x+2) = 3^x": "L:m1b", "Solve: 125^(x+1) = 625^(x-1)": "L:m1b", "Solve: 2^(x^2) = 16^(3-x)": "L:m1b", "Solve: 4^(x^2-9) = 1": "L:m1b", "Solve: 2^(x+1) = 3^(x+1)": "L:m1b", "Find n if (2^n x 9^(n+1)) / 18^n = 3^n": "L:m1b", "According to the book, (2^3)^4 equals:": "L:m1a", "According to the power of a power rule, (a^m)^n equals:": "L:m1a", "Which of these is an exponential equation (variable in the exponent)?": "L:m1b", "If a^x = a^y where a > 0 and a is not 1, then:": "L:m1b", "(-a)^n equals a^n when n is:": "L:m1a", "(a^m + b^n)^k is:": "L:m1a", "If 2^(x-3) = 1, what is x?": "L:m1b", "If 2^x = 8, what is x?": "L:m1b", "If 3^(-x) = 3, what is x?": "L:m1b", "If 3^(x+2) = 3^(2x-1), what is x?": "L:m1b", "If 5^(x-1) = 3^(x-1), what is x?": "L:m1b", "If 9^x = 27, what is x?": "L:m1b", "If 5^(2x-1) = (1/5)^-7, what is x?": "L:m1b", "If 3^x + 3^x = 6, what is x?": "L:m1b", "Solve: 5^(2x-1) = 125": "L:m1b", "Solve: 3^(2x-3) = 1/27": "L:m1b", "Solve: 4^(1-2x) = 2": "L:m1b", "Solve: (1/8)^(x-2) = 128": "L:m1b", "Which of the following equals (a^2)^4 x a^5?": "L:m1a", "If (3^x x 27^x) / 81^x = 2^(-2x), what is x?": "L:m1b", "If 3^x = b, which expression equals 9^(x+1)?": "L:m1b", "If 4^x = 8, what is x?": "L:m1b", "If 7^(x+1) = 5^(x+1), then x equals:": "L:m1b", "If 5^(x-3) = 1, then 2^x equals:": "L:m1b", "If 2^a + 2^a + 2^a = 24, then a equals:": "L:m1b", "If 2^x = 5, find the value of 8^x - 3 x 2^(x+2).": "L:m1b", "Find in R the solution of: 5^(x-4) = 125^x": "L:m1b", "Find m if 3^(-2m+1) x 9^(2m) = 1/27.": "L:m1b"};
-var LN=[["L:m1a", "Math · Unit 1 · Lesson 1-1: Powers of Powers"], ["L:m1b", "Math · Unit 1 · Lesson 1-2: Exponential Equations"], ["L:su2a", "Science · Unit 2 · Lesson 1: Electric Current, Potential Difference and Resistance"], ["L:su2b", "Science · Unit 2 · Lesson 2: Ohm's Law, Power and Energy"], ["L:ic1a", "ICT · Unit 1 · Algorithms and Flowcharts"], ["L:ic1b", "ICT · Unit 1 · Strings and Lists in Python"], ["L:ic1c", "ICT · Unit 1 · Functions with Parameters"], ["L:ic1d", "ICT · Unit 1 · Handling User Input Errors"]];
+var LN=[["L:m1a", "Math · Unit 1 · Lesson 1-1: Powers of Powers"], ["L:m1b", "Math · Unit 1 · Lesson 1-2: Exponential Equations"], ["L:su2a", "Science · Unit 2 · Lesson 1: Electric Current, Potential Difference and Resistance"], ["L:su2b", "Science · Unit 2 · Lesson 2: Ohm's Law, Power and Energy"], ["L:su2c", "Science · Unit 2 · Lesson 3: Electric and Magnetic Forces"], ["L:ic1a", "ICT · Unit 1 · Algorithms and Flowcharts"], ["L:ic1b", "ICT · Unit 1 · Strings and Lists in Python"], ["L:ic1c", "ICT · Unit 1 · Functions with Parameters"], ["L:ic1d", "ICT · Unit 1 · Handling User Input Errors"]];
+QS.push(['m',"The real zeros of a function are:","the real values of x that make f(x) equal to zero","the values of f(0) only","the y-intercepts only","the maximum values"],
+['m',"If f(x) = (x − 5)², then 5 is a zero of f because:","f(5) = (5 − 5)² = 0","f(5) = 5","f(0) = 5","f(5) = 25"],
+['m',"If f is a polynomial function and f(a) = 0, then (x − a) is:","one of the factors of f(x)","the degree of f","the y-intercept","never a factor"],
+['m',"The set of real zeros of f(x) = 3x − 6 is:","{2}","{−2}","{6}","{3}"],
+['m',"The set of real zeros of p(x) = x² − 25 is:","{−5, 5}","{5}","{25}","{−25, 25}"],
+['m',"The set of real zeros of g(x) = x² − x − 12 is:","{−3, 4}","{3, −4}","{−3, −4}","{3, 4}"],
+['m',"The set of real zeros of f(x) = x³ + 2x² − 15x is:","{0, −5, 3}","{0, 5, −3}","{−5, 3}","{0, 5, 3}"],
+['m',"The set of real zeros of p(x) = 3x² + 12 is:","∅ (no real zeros)","{−2, 2}","{2}","{−4, 4}"],
+['m',"The set of real zeros of g(x) = 27x³ + 125 is:","{−5/3}","{5/3}","{−3/5}","{−5/3, 5/3}"],
+['m',"If f(x) = a where a is a non-zero constant, the set of zeros of f is:","∅","R","{a}","{0}"],
+['m',"If f(x) = 0 (the zero polynomial), the set of zeros of f is:","R","∅","{0}","{1}"],
+['m',"The set of real zeros of p(x) = 5x − 10 is:","{2}","{−2}","{10}","{5}"],
+['m',"The set of real zeros of p(x) = 2x² − 18 is:","{−3, 3}","{9}","{3}","{−9, 9}"],
+['m',"The set of real zeros of f(x) = x³ − 8 is:","{2}","{−2}","{8}","{−2, 2}"],
+['m',"The set of real zeros of g(x) = x³ + 2x² − 8x is:","{−4, 0, 2}","{−2, 0, 4}","{−4, 2}","{0, 4}"],
+['m',"If the curve of a polynomial function f intersects the x-axis at the point (a, 0), then:","a is a zero of f","a is the y-intercept","f(0) = a","f has no zeros"],
+['m',"The number of different real zeros of a polynomial function equals:","the number of points where its curve intersects the x-axis","the degree of the function","the y-intercept","the number of terms"],
+['m',"If −3 is one of the zeros of f(x) = 2x² + bx + 3, then b equals:","7","−7","3","−3"],
+['m',"If −3 is a zero of f(x) = 2x² + bx + 3, then f(4) equals:","63","21","7","−63"],
+['m',"If 0 and 4 are the zeros of f(x) = x² + ax + b, then a equals:","−4","4","0","−16"],
+['m',"If 0 and 4 are the zeros of f(x) = x² + ax + b, then f(−2) equals:","12","−12","4","0"],
+['m',"What is the set of zeros of f(x) = −3x?","{0}","{−3}","{3}","∅"],
+['m',"What is the set of real zeros of p(x) = x² + 25?","∅","{5}","{5, −5}","{0}"],
+['m',"Which function has the set of zeros {−2, 0}?","f(x) = x² + 2x","f(x) = x² − 2x","f(x) = x³ + 8","f(x) = x² − 4"],
+['m',"What is the set of zeros of g(x) = 3?","∅","{3}","{0}","R"],
+['m',"If (x + 3) is one of the factors of p(x), which statement is correct?","p(−3) = 0","p(3) = 0","p(0) = 3","p(0) = −3"],
+['m',"If 1 is one of the zeros of p(x), which statement is correct?","p(1) = 0","p(0) = 1","p(0) = −1","p(−1) = 0"],
+['m',"If {−3, 3} is the set of zeros of f(x) = x² + k, what is k?","−9","9","±3","±9"],
+['m',"The set of real zeros of f(x) = 2x − 16 is:","{8}","{−8}","{16}","{32}"],
+['m',"The set of real zeros of f(x) = x² − 36 is:","{−6, 6}","{6}","{36}","{−36, 36}"],
+['m',"The set of real zeros of g(x) = 4x² + 9 is:","∅","{−3/2, 3/2}","{3/2}","{9/4}"],
+['m',"The set of real zeros of p(x) = x³ − x is:","{−1, 0, 1}","{0, 1}","{−1, 1}","{0}"],
+['m',"The set of real zeros of p(x) = x² − 3x + 2 is:","{1, 2}","{−1, −2}","{1, −2}","{−1, 2}"],
+['m',"The set of real zeros of p(x) = 3x² − 12x is:","{0, 4}","{0, −4}","{4}","{−4, 4}"],
+['m',"The set of real zeros of p(x) = x³ + 64 is:","{−4}","{4}","{−4, 4}","{−64}"],
+['m',"The set of real zeros of f(x) = 2x² − 7x + 6 is:","{3/2, 2}","{−3/2, −2}","{2/3, 1}","{3, 2}"],
+['m',"If −2 is a zero of f(x) = x² + bx − 14, then b equals:","−5","5","−9","9"],
+['m',"If −7 is a zero of p(x) = 2x² + 6x + c, then c equals:","−56","56","−28","28"],
+['m',"If −7 is a zero of p(x) = 2x² + 6x − 56, the set of zeros of p is:","{−7, 4}","{7, −4}","{−7, −4}","{7, 4}"],
+['m',"If 3 is a zero of g(x) = x² − (k − 5)x − 5k, then k equals:","3","5","−3","−5"],
+['m',"The film views p(t) = −3t² + 18t + 165 reach zero on day:","t = 11","t = 5","t = −5","t = 55"],
+['m',"The set of real zeros of f(x) = x³ − 5x² − 4x + 20 is:","{−2, 2, 5}","{−5, 2, 4}","{2, 5}","{−2, 5}"],
+['m',"The set of real zeros of p(x) = 2x³ − x² − 8x + 4 is:","{−2, 1/2, 2}","{−2, −1/2, 2}","{2, 1/2}","{−1/2, 2}"],
+['m',"A rational algebraic fraction is:","a ratio of two polynomials p(x)/q(x), with q(x) ≠ 0","a polynomial only","a number only","a radical expression"],
+['m',"A rational algebraic fraction is defined at all real numbers except:","the zeros of the denominator","the zeros of the numerator","x = 0 always","x = 1 always"],
+['m',"The fraction (x² − 1)/(x + 2) is defined at all real numbers except at:","x = −2","x = 2","x = 1","x = −1"],
+['m',"The function f(x) = x²/(x² − 9) is undefined at:","x = ±3","x = 9","x = 0","x = ±9"],
+['m',"Both numerator and denominator of a rational algebraic fraction must be:","polynomials","radicals","fractions with radicals","negative numbers"],
+['m',"(x² + 8x + 12)/(x² − x − 6) in its simplest form is:","(x + 6)/(x − 3)","(x + 2)/(x − 3)","(x + 6)/(x + 2)","(x − 6)/(x + 3)"]);
+QU["The real zeros of a function are:"]='m2';
+QU["If f(x) = (x − 5)², then 5 is a zero of f because:"]='m2';
+QU["If f is a polynomial function and f(a) = 0, then (x − a) is:"]='m2';
+QU["The set of real zeros of f(x) = 3x − 6 is:"]='m2';
+QU["The set of real zeros of p(x) = x² − 25 is:"]='m2';
+QU["The set of real zeros of g(x) = x² − x − 12 is:"]='m2';
+QU["The set of real zeros of f(x) = x³ + 2x² − 15x is:"]='m2';
+QU["The set of real zeros of p(x) = 3x² + 12 is:"]='m2';
+QU["The set of real zeros of g(x) = 27x³ + 125 is:"]='m2';
+QU["If f(x) = a where a is a non-zero constant, the set of zeros of f is:"]='m2';
+QU["If f(x) = 0 (the zero polynomial), the set of zeros of f is:"]='m2';
+QU["The set of real zeros of p(x) = 5x − 10 is:"]='m2';
+QU["The set of real zeros of p(x) = 2x² − 18 is:"]='m2';
+QU["The set of real zeros of f(x) = x³ − 8 is:"]='m2';
+QU["The set of real zeros of g(x) = x³ + 2x² − 8x is:"]='m2';
+QU["If the curve of a polynomial function f intersects the x-axis at the point (a, 0), then:"]='m2';
+QU["The number of different real zeros of a polynomial function equals:"]='m2';
+QU["If −3 is one of the zeros of f(x) = 2x² + bx + 3, then b equals:"]='m2';
+QU["If −3 is a zero of f(x) = 2x² + bx + 3, then f(4) equals:"]='m2';
+QU["If 0 and 4 are the zeros of f(x) = x² + ax + b, then a equals:"]='m2';
+QU["If 0 and 4 are the zeros of f(x) = x² + ax + b, then f(−2) equals:"]='m2';
+QU["What is the set of zeros of f(x) = −3x?"]='m2';
+QU["What is the set of real zeros of p(x) = x² + 25?"]='m2';
+QU["Which function has the set of zeros {−2, 0}?"]='m2';
+QU["What is the set of zeros of g(x) = 3?"]='m2';
+QU["If (x + 3) is one of the factors of p(x), which statement is correct?"]='m2';
+QU["If 1 is one of the zeros of p(x), which statement is correct?"]='m2';
+QU["If {−3, 3} is the set of zeros of f(x) = x² + k, what is k?"]='m2';
+QU["The set of real zeros of f(x) = 2x − 16 is:"]='m2';
+QU["The set of real zeros of f(x) = x² − 36 is:"]='m2';
+QU["The set of real zeros of g(x) = 4x² + 9 is:"]='m2';
+QU["The set of real zeros of p(x) = x³ − x is:"]='m2';
+QU["The set of real zeros of p(x) = x² − 3x + 2 is:"]='m2';
+QU["The set of real zeros of p(x) = 3x² − 12x is:"]='m2';
+QU["The set of real zeros of p(x) = x³ + 64 is:"]='m2';
+QU["The set of real zeros of f(x) = 2x² − 7x + 6 is:"]='m2';
+QU["If −2 is a zero of f(x) = x² + bx − 14, then b equals:"]='m2';
+QU["If −7 is a zero of p(x) = 2x² + 6x + c, then c equals:"]='m2';
+QU["If −7 is a zero of p(x) = 2x² + 6x − 56, the set of zeros of p is:"]='m2';
+QU["If 3 is a zero of g(x) = x² − (k − 5)x − 5k, then k equals:"]='m2';
+QU["The film views p(t) = −3t² + 18t + 165 reach zero on day:"]='m2';
+QU["The set of real zeros of f(x) = x³ − 5x² − 4x + 20 is:"]='m2';
+QU["The set of real zeros of p(x) = 2x³ − x² − 8x + 4 is:"]='m2';
+QU["A rational algebraic fraction is:"]='m2';
+QU["A rational algebraic fraction is defined at all real numbers except:"]='m2';
+QU["The fraction (x² − 1)/(x + 2) is defined at all real numbers except at:"]='m2';
+QU["The function f(x) = x²/(x² − 9) is undefined at:"]='m2';
+QU["Both numerator and denominator of a rational algebraic fraction must be:"]='m2';
+QU["(x² + 8x + 12)/(x² − x − 6) in its simplest form is:"]='m2';
+QS.push(['m',"The vertex of the curve of f(x) = 2(x − 3)² + 1 is:","(3, 1)","(2, 1)","(−3, 1)","(3, 2)"],
+['m',"If (h, k) is the vertex of the curve of f(x) = 2x² − 8x + 7, what is h?","2","4","6","8"],
+['m',"The point where the curve of f(x) = x² − 3x − 5 meets the y-axis is:","(0, −5)","(0, −3)","(0, 3)","(0, 5)"],
+['m',"The minimum value of f(x) = x² − 6x + 14 is:","5","−6","9","14"],
+['m',"If f(x) = (a + 4)x³ + x² − 5x + 6 is a quadratic function, then a equals:","−4","−5","5","6"],
+['m',"If −2 is the x-coordinate of the vertex of f(x) = ax² + 12x + 7, then a equals:","3","2","−2","−3"],
+['m',"A curve has vertex (2, 4) and opens upward. Its rule is:","f(x) = (x − 2)² + 4","f(x) = (x + 2)² + 4","f(x) = (x − 4)² + 2","f(x) = (x + 4)² + 2"],
+['m',"For f(x) = 2(x − 3)² + 1, the point (b, 9) lies on the curve. The possible values of b are:","5 or 1","5 only","1 only","3 or 9"],
+['m',"A ball's height is h(t) = −4.9t² + 19.6t. The time needed to reach the maximum height is:","2 seconds","4 seconds","19.6 seconds","4.9 seconds"],
+['m',"A ball's height is h(t) = −4.9t² + 19.6t. The maximum height is:","19.6 meters","2 meters","4.9 meters","39.2 meters"],
+['m',"A ball's height is h(t) = −(t − 4)² + 16. The maximum height reached is:","16 meters","4 meters","20 meters","8 meters"],
+['m',"A ball's height is h(t) = −(t − 4)² + 16. The time at which the ball returns to the ground is:","t = 8 seconds","t = 4 seconds","t = 16 seconds","t = 12 seconds"],
+['m',"An arrow's height is h(t) = −2t(t − 6). The maximum height reached is:","18 meters","15 meters","12 meters","6 meters"],
+['m',"The arrow in h(t) = −2t(t − 6) reaches its maximum at t equal to:","3 seconds","6 seconds","2 seconds","18 seconds"],
+['m',"A tree branch is 15 meters high and the arrow's maximum height is 18 meters. Does the arrow pass over the branch?","Yes, because 18 > 15","No, because 18 < 15","No, because the arrow reaches 12 meters","Yes, because 15 > 18"],
+['m',"If f(x) = x² − 10x + k and the vertex is 13 length units from the origin, the possible values of k are:","37 or 13","37 only","13 only","25 or 12"],
+['m',"A polynomial function has the form:","f(x) = a₀ + a₁x + a₂x² + … + aₙxⁿ, with positive integer exponents and aₙ ≠ 0","f(x) = a/x","f(x) = 4ˣ","f(x) = x^(−3)"],
+['m',"f(x) = x³ − √2x + 1 is a polynomial of:","the third degree (cubic function)","the second degree","the first degree","degree zero"],
+['m',"f(x) = 2x − x² is a polynomial of:","the second degree (quadratic function)","the first degree","the third degree","degree zero"],
+['m',"f(x) = 9 − 4x is a polynomial of:","the first degree (linear function)","the second degree","the third degree","degree zero"],
+['m',"f(x) = 7 is a polynomial of:","degree zero (constant function)","the first degree","the second degree","no degree"],
+['m',"f(x) = 0 is called:","the zero polynomial, and it has no degree","a linear function","a quadratic function","a cubic function"],
+['m',"Is f(x) = 4ˣ a polynomial function?","No, because the variable is in the exponent","Yes, of degree 4","Yes, of degree x","Yes, of degree zero"],
+['m',"Is f(x) = 1/x a polynomial function?","No, because the exponent of x is not a positive integer","Yes, of degree 1","Yes, of degree 2","Yes, of degree zero"],
+['m',"Is f(x) = x⁴ a polynomial function?","Yes, of the fourth degree","No","Only if x > 0","Yes, of degree zero"],
+['m',"For f(x) = 5x³ − 20x, f(0) equals:","0","−20","5","20"],
+['m',"For f(x) = 5x³ − 20x, f(2) equals:","0","20","40","−40"],
+['m',"The antibiotic amount c(t) = 9 − t²/4 vanishes completely after:","6 hours","9 hours","3 hours","4 hours"]);
+QU["The vertex of the curve of f(x) = 2(x − 3)² + 1 is:"]='m2';
+QU["If (h, k) is the vertex of the curve of f(x) = 2x² − 8x + 7, what is h?"]='m2';
+QU["The point where the curve of f(x) = x² − 3x − 5 meets the y-axis is:"]='m2';
+QU["The minimum value of f(x) = x² − 6x + 14 is:"]='m2';
+QU["If f(x) = (a + 4)x³ + x² − 5x + 6 is a quadratic function, then a equals:"]='m2';
+QU["If −2 is the x-coordinate of the vertex of f(x) = ax² + 12x + 7, then a equals:"]='m2';
+QU["A curve has vertex (2, 4) and opens upward. Its rule is:"]='m2';
+QU["For f(x) = 2(x − 3)² + 1, the point (b, 9) lies on the curve. The possible values of b are:"]='m2';
+QU["A ball's height is h(t) = −4.9t² + 19.6t. The time needed to reach the maximum height is:"]='m2';
+QU["A ball's height is h(t) = −4.9t² + 19.6t. The maximum height is:"]='m2';
+QU["A ball's height is h(t) = −(t − 4)² + 16. The maximum height reached is:"]='m2';
+QU["A ball's height is h(t) = −(t − 4)² + 16. The time at which the ball returns to the ground is:"]='m2';
+QU["An arrow's height is h(t) = −2t(t − 6). The maximum height reached is:"]='m2';
+QU["The arrow in h(t) = −2t(t − 6) reaches its maximum at t equal to:"]='m2';
+QU["A tree branch is 15 meters high and the arrow's maximum height is 18 meters. Does the arrow pass over the branch?"]='m2';
+QU["If f(x) = x² − 10x + k and the vertex is 13 length units from the origin, the possible values of k are:"]='m2';
+QU["A polynomial function has the form:"]='m2';
+QU["f(x) = x³ − √2x + 1 is a polynomial of:"]='m2';
+QU["f(x) = 2x − x² is a polynomial of:"]='m2';
+QU["f(x) = 9 − 4x is a polynomial of:"]='m2';
+QU["f(x) = 7 is a polynomial of:"]='m2';
+QU["f(x) = 0 is called:"]='m2';
+QU["Is f(x) = 4ˣ a polynomial function?"]='m2';
+QU["Is f(x) = 1/x a polynomial function?"]='m2';
+QU["Is f(x) = x⁴ a polynomial function?"]='m2';
+QU["For f(x) = 5x³ − 20x, f(0) equals:"]='m2';
+QU["For f(x) = 5x³ − 20x, f(2) equals:"]='m2';
+QU["The antibiotic amount c(t) = 9 − t²/4 vanishes completely after:"]='m2';
+QS.push(['m',"The standard form of the quadratic function f is:","f(x) = ax² + bx + c, where a ≠ 0","f(x) = ax + b","f(x) = a(x + h)","f(x) = ax³ + c"],
+['m',"The quadratic function is a function of which degree?","Second degree, in one variable","First degree","Third degree","Zero degree"],
+['m',"The graph of a quadratic function is a curve called:","a parabola","a line","a circle","a triangle"],
+['m',"The axis of symmetry of a quadratic curve is:","a vertical straight line passing through the vertex","a horizontal line through the y-intercept","the x-axis","the y-axis always"],
+['m',"The domain of the quadratic function is:","the set of real numbers R","the positive numbers only","the integers only","{0}"],
+['m',"The x-coordinate of the vertex of f(x) = ax² + bx + c is:","−b / 2a","b / 2a","−2a / b","c / a"],
+['m',"The y-intercept of f(x) = ax² + bx + c equals:","c","a","b","−b / 2a"],
+['m',"To find the y-intercept of a function we substitute:","x = 0","y = 0","x = 1","a = 0"],
+['m',"If a > 0, the curve of the quadratic function:","opens upward and has a minimum value","opens downward and has a maximum value","is a straight line","has no vertex"],
+['m',"If a < 0, the curve of the quadratic function:","opens downward and has a maximum value","opens upward and has a minimum value","is a straight line","has no vertex"],
+['m',"The minimum value of f(x) = ax² + bx + c (a > 0) is:","f(−b/2a)","−b/2a","c","a"],
+['m',"The vertex form of the quadratic function is:","f(x) = a(x − h)² + k, where a ≠ 0","f(x) = ax² + bx + c","f(x) = ax + b","f(x) = a/(x − h)"],
+['m',"In the vertex form f(x) = a(x − h)² + k, the vertex of the curve is:","(h, k)","(−h, k)","(k, h)","(h, −k)"],
+['m',"In the vertex form, the maximum or minimum value of the function is:","k","h","a","−k"],
+['m',"The vertex of the curve of f(x) = x² − 2x − 3 is:","(1, −4)","(−1, −4)","(1, 4)","(−4, 1)"],
+['m',"The minimum value of f(x) = x² − 2x − 3 is:","−4","4","1","−2"],
+['m',"The y-intercept of f(x) = x² − 2x − 3 is the point:","(0, -3)","(-3, 0)","(0, 3)","(3, 3)"],
+['m',"The vertex of the curve of f(x) = −x² + 6x − 5 is:","(3, 4)","(−3, 4)","(3, −4)","(4, 3)"],
+['m',"The maximum value of f(x) = −x² + 6x − 5 is:","4","−4","3","6"],
+['m',"The axis of symmetry of the curve of f(x) = −x² + 6x − 5 is:","x = 3","x = −3","y = 3","x = 4"],
+['m',"The vertex of the curve of f(x) = x² − 4x + 3 is:","(2, −1)","(−2, −1)","(2, 1)","(−1, 2)"],
+['m',"The minimum value of f(x) = x² − 4x + 3 is:","−1","1","2","3"],
+['m',"The y-intercept of f(x) = x² − 4x + 3 is the point:","(0, 3)","(3, 0)","(0, -3)","(-3, -3)"],
+['m',"The vertex of the curve of f(x) = −x² + 9 is:","(0, 9)","(0, −9)","(9, 0)","(9, 9)"],
+['m',"The maximum value of f(x) = −x² + 9 is:","9","−9","0","11"],
+['m',"The axis of symmetry of the curve of f(x) = −x² + 9 is:","x = 0","y = 0","x = 9","x = −9"],
+['m',"The vertex of the curve of f(x) = x² + 4x + 1 is:","(−2, −3)","(2, −3)","(−2, 3)","(−3, −2)"],
+['m',"The minimum value of f(x) = x² + 4x + 1 is:","−3","3","−2","−1"],
+['m',"The y-intercept of f(x) = x² + 4x + 1 is the point:","(0, 1)","(1, 0)","(0, -1)","(-1, -1)"],
+['m',"The vertex of the curve of f(x) = 2x² − 8x + 5 is:","(2, −3)","(−2, −3)","(2, 3)","(−3, 2)"],
+['m',"The minimum value of f(x) = 2x² − 8x + 5 is:","−3","3","2","−1"],
+['m',"The axis of symmetry of the curve of f(x) = 2x² − 8x + 5 is:","x = 2","x = −2","y = 2","x = −3"],
+['m',"The vertex of the curve of f(x) = −2x² + 4x + 1 is:","(1, 3)","(−1, 3)","(1, −3)","(3, 1)"],
+['m',"The maximum value of f(x) = −2x² + 4x + 1 is:","3","−3","1","5"],
+['m',"The y-intercept of f(x) = −2x² + 4x + 1 is the point:","(0, 1)","(1, 0)","(0, -1)","(-1, -1)"],
+['m',"The vertex of the curve of f(x) = x² + 6x + 8 is:","(−3, −1)","(3, −1)","(−3, 1)","(−1, −3)"],
+['m',"The minimum value of f(x) = x² + 6x + 8 is:","−1","1","−3","2"],
+['m',"The axis of symmetry of the curve of f(x) = x² + 6x + 8 is:","x = −3","x = 3","y = −3","x = −1"],
+['m',"The vertex of the curve of f(x) = −x² − 2x + 3 is:","(−1, 4)","(1, 4)","(−1, −4)","(4, −1)"],
+['m',"The maximum value of f(x) = −x² − 2x + 3 is:","4","−4","−1","6"],
+['m',"The y-intercept of f(x) = −x² − 2x + 3 is the point:","(0, 3)","(3, 0)","(0, -3)","(-3, -3)"],
+['m',"The vertex of the curve of f(x) = 3x² − 6x + 1 is:","(1, −2)","(−1, −2)","(1, 2)","(−2, 1)"],
+['m',"The minimum value of f(x) = 3x² − 6x + 1 is:","−2","2","1","0"],
+['m',"The axis of symmetry of the curve of f(x) = 3x² − 6x + 1 is:","x = 1","x = −1","y = 1","x = −2"],
+['m',"The vertex of the curve of f(x) = x² + 2x − 8 is:","(−1, −9)","(1, −9)","(−1, 9)","(−9, −1)"],
+['m',"The minimum value of f(x) = x² + 2x − 8 is:","−9","9","−1","−7"],
+['m',"The y-intercept of f(x) = x² + 2x − 8 is the point:","(0, -8)","(-8, 0)","(0, 8)","(8, 8)"],
+['m',"The vertex of the curve of f(x) = −x² + 8x − 7 is:","(4, 9)","(−4, 9)","(4, −9)","(9, 4)"],
+['m',"The maximum value of f(x) = −x² + 8x − 7 is:","9","−9","4","11"],
+['m',"The axis of symmetry of the curve of f(x) = −x² + 8x − 7 is:","x = 4","x = −4","y = 4","x = 9"],
+['m',"The vertex of the curve of f(x) = 2x² + 4x − 6 is:","(−1, −8)","(1, −8)","(−1, 8)","(−8, −1)"],
+['m',"The minimum value of f(x) = 2x² + 4x − 6 is:","−8","8","−1","−6"],
+['m',"The y-intercept of f(x) = 2x² + 4x − 6 is the point:","(0, -6)","(-6, 0)","(0, 6)","(6, 6)"],
+['m',"The vertex of the curve of f(x) = x² − 6x + 5 is:","(3, −4)","(−3, −4)","(3, 4)","(−4, 3)"],
+['m',"The minimum value of f(x) = x² − 6x + 5 is:","−4","4","3","−2"],
+['m',"The axis of symmetry of the curve of f(x) = x² − 6x + 5 is:","x = 3","x = −3","y = 3","x = −4"],
+['m',"The vertex of the curve of f(x) = −3x² + 6x is:","(1, 3)","(−1, 3)","(1, −3)","(3, 1)"],
+['m',"The maximum value of f(x) = −3x² + 6x is:","3","−3","1","5"],
+['m',"The y-intercept of f(x) = −3x² + 6x is the point:","(0, 0)","(0, 6)","(6, 0)","(0, −3)"],
+['m',"The vertex of the curve of f(x) = x² − 4 is:","(0, −4)","(0, 4)","(−4, 0)","(−4, −4)"],
+['m',"The minimum value of f(x) = x² − 4 is:","−4","4","0","−2"],
+['m',"The axis of symmetry of the curve of f(x) = x² − 4 is:","x = 0","y = 0","x = −4","x = −9"],
+['m',"The vertex of f(x) = 5 − 2(x + 1)² is:","(−1, 5)","(1, 5)","(−1, −5)","(5, −1)"],
+['m',"f(x) = 5 − 2(x + 1)² has a maximum value equal to:","5","−1","−2","1"],
+['m',"The vertex of f(x) = (x − 2)² − 4 is:","(2, −4)","(−2, −4)","(2, 4)","(−4, 2)"],
+['m',"f(x) = (x − 2)² − 4 has a minimum value equal to:","−4","2","4","−2"],
+['m',"Does the point (6, 21) lie on the curve of f(x) = x² − 2x − 3?","Yes, because f(6) = 36 − 12 − 3 = 21","No, because f(6) = 20","No, because f(6) = 25","No, because f(6) = 33"],
+['m',"Does the point (−1, −10) lie on the curve of f(x) = −x² + 6x − 5?","No, because f(−1) = −1 − 6 − 5 = −12","Yes, because f(−1) = −10","Yes, because f(−1) = 0","Yes, because f(−1) = 12"],
+['m',"A dolphin's jump is modelled by f(x) = −0.2x² + 2x. The x-coordinate of the vertex is:","5","10","−5","2"],
+['m',"For f(x) = −0.2x² + 2x, the maximum height reached is:","5","10","2","0.2"]);
+QU["The standard form of the quadratic function f is:"]='m2';
+QU["The quadratic function is a function of which degree?"]='m2';
+QU["The graph of a quadratic function is a curve called:"]='m2';
+QU["The axis of symmetry of a quadratic curve is:"]='m2';
+QU["The domain of the quadratic function is:"]='m2';
+QU["The x-coordinate of the vertex of f(x) = ax² + bx + c is:"]='m2';
+QU["The y-intercept of f(x) = ax² + bx + c equals:"]='m2';
+QU["To find the y-intercept of a function we substitute:"]='m2';
+QU["If a > 0, the curve of the quadratic function:"]='m2';
+QU["If a < 0, the curve of the quadratic function:"]='m2';
+QU["The minimum value of f(x) = ax² + bx + c (a > 0) is:"]='m2';
+QU["The vertex form of the quadratic function is:"]='m2';
+QU["In the vertex form f(x) = a(x − h)² + k, the vertex of the curve is:"]='m2';
+QU["In the vertex form, the maximum or minimum value of the function is:"]='m2';
+QU["The vertex of the curve of f(x) = x² − 2x − 3 is:"]='m2';
+QU["The minimum value of f(x) = x² − 2x − 3 is:"]='m2';
+QU["The y-intercept of f(x) = x² − 2x − 3 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = −x² + 6x − 5 is:"]='m2';
+QU["The maximum value of f(x) = −x² + 6x − 5 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = −x² + 6x − 5 is:"]='m2';
+QU["The vertex of the curve of f(x) = x² − 4x + 3 is:"]='m2';
+QU["The minimum value of f(x) = x² − 4x + 3 is:"]='m2';
+QU["The y-intercept of f(x) = x² − 4x + 3 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = −x² + 9 is:"]='m2';
+QU["The maximum value of f(x) = −x² + 9 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = −x² + 9 is:"]='m2';
+QU["The vertex of the curve of f(x) = x² + 4x + 1 is:"]='m2';
+QU["The minimum value of f(x) = x² + 4x + 1 is:"]='m2';
+QU["The y-intercept of f(x) = x² + 4x + 1 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = 2x² − 8x + 5 is:"]='m2';
+QU["The minimum value of f(x) = 2x² − 8x + 5 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = 2x² − 8x + 5 is:"]='m2';
+QU["The vertex of the curve of f(x) = −2x² + 4x + 1 is:"]='m2';
+QU["The maximum value of f(x) = −2x² + 4x + 1 is:"]='m2';
+QU["The y-intercept of f(x) = −2x² + 4x + 1 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = x² + 6x + 8 is:"]='m2';
+QU["The minimum value of f(x) = x² + 6x + 8 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = x² + 6x + 8 is:"]='m2';
+QU["The vertex of the curve of f(x) = −x² − 2x + 3 is:"]='m2';
+QU["The maximum value of f(x) = −x² − 2x + 3 is:"]='m2';
+QU["The y-intercept of f(x) = −x² − 2x + 3 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = 3x² − 6x + 1 is:"]='m2';
+QU["The minimum value of f(x) = 3x² − 6x + 1 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = 3x² − 6x + 1 is:"]='m2';
+QU["The vertex of the curve of f(x) = x² + 2x − 8 is:"]='m2';
+QU["The minimum value of f(x) = x² + 2x − 8 is:"]='m2';
+QU["The y-intercept of f(x) = x² + 2x − 8 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = −x² + 8x − 7 is:"]='m2';
+QU["The maximum value of f(x) = −x² + 8x − 7 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = −x² + 8x − 7 is:"]='m2';
+QU["The vertex of the curve of f(x) = 2x² + 4x − 6 is:"]='m2';
+QU["The minimum value of f(x) = 2x² + 4x − 6 is:"]='m2';
+QU["The y-intercept of f(x) = 2x² + 4x − 6 is the point:"]='m2';
+QU["The vertex of the curve of f(x) = x² − 6x + 5 is:"]='m2';
+QU["The minimum value of f(x) = x² − 6x + 5 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = x² − 6x + 5 is:"]='m2';
+QU["The vertex of the curve of f(x) = −3x² + 6x is:"]='m2';
+QU["The maximum value of f(x) = −3x² + 6x is:"]='m2';
+QU["The y-intercept of f(x) = −3x² + 6x is the point:"]='m2';
+QU["The vertex of the curve of f(x) = x² − 4 is:"]='m2';
+QU["The minimum value of f(x) = x² − 4 is:"]='m2';
+QU["The axis of symmetry of the curve of f(x) = x² − 4 is:"]='m2';
+QU["The vertex of f(x) = 5 − 2(x + 1)² is:"]='m2';
+QU["f(x) = 5 − 2(x + 1)² has a maximum value equal to:"]='m2';
+QU["The vertex of f(x) = (x − 2)² − 4 is:"]='m2';
+QU["f(x) = (x − 2)² − 4 has a minimum value equal to:"]='m2';
+QU["Does the point (6, 21) lie on the curve of f(x) = x² − 2x − 3?"]='m2';
+QU["Does the point (−1, −10) lie on the curve of f(x) = −x² + 6x − 5?"]='m2';
+QU["A dolphin's jump is modelled by f(x) = −0.2x² + 2x. The x-coordinate of the vertex is:"]='m2';
+QU["For f(x) = −0.2x² + 2x, the maximum height reached is:"]='m2';
+QS.push(['sc',"The rock record is:","all rock layers and formations in Earth's crust","all fossils only","all living animals","only volcanoes"],
+['sc',"Together, the rock record and the fossil record help scientists:","infer past environmental and climatic changes and organize major geologic events","measure voltage","grow plants","cook food"],
+['sc',"The geologic time scale divides Earth's history into time units based on:","rock and fossil evidence","the calendar only","star positions","human history"],
+['sc',"The units of the geologic time scale from largest to smallest are:","eons, eras, periods, epochs","epochs, periods, eras, eons","eras, eons, epochs, periods","periods, eons, epochs, eras"],
+['sc',"The largest unit of geologic time is:","the eon","the era","the period","the epoch"],
+['sc',"Each eon is divided into several:","eras","epochs","years","periods only"],
+['sc',"Each era is divided into several:","periods","eons","days","fossils"],
+['sc',"Each period is subdivided into several:","epochs","eons","eras","rocks"],
+['sc',"The Phanerozoic Eon is divided into how many eras?","Three","Two","Five","One"],
+['sc',"Which of these is an era of the Phanerozoic Eon?","Mesozoic Era","Hadean Era","Archean Era","Proterozoic Era"],
+['sc',"Earth's age is about:","4.6 billion years","4.6 million years","46 thousand years","460 years"],
+['sc',"In the book's figure, which eon is the oldest, with formation of Earth, intense volcanic activity and no life?","Hadean Eon","Phanerozoic Eon","Proterozoic Eon","Archean Eon"],
+['sc',"In the book's figure, the Archean Eon shows:","formation of oceans and appearance of the earliest simple life","diversification of life, complex plants and animals","increase in oxygen and multicellular organisms","no life"],
+['sc',"In the book's figure, the Proterozoic Eon shows:","increase in oxygen gas and appearance of multicellular organisms","formation of Earth with no life","formation of oceans only","the age of mammals"],
+['sc',"In the book's figure, the Phanerozoic Eon shows:","diversification of life and appearance of complex plants and animals","formation of Earth","simple life only","no life"],
+['sc',"According to the book's figure, the Cenozoic Era is:","66 million years ago to present","252 to 66 million years ago","541 to 252 million years ago","4800 to 4000 million years ago"],
+['sc',"According to the book's figure, the Mesozoic Era is:","252 to 66 million years ago","66 million years ago to present","541 to 252 million years ago","4000 to 2500 million years ago"],
+['sc',"According to the book's figure, the Paleozoic Era is:","541 to 252 million years ago","252 to 66 million years ago","66 million years ago to present","2500 to 541 million years ago"],
+['sc',"Igneous rocks such as granite form through:","cooling of magma","intense heat and pressure","deposition on the sea floor","fossil formation"],
+['sc',"Metamorphic rocks form under:","intense heat and pressure","cooling of magma only","rain","wind only"],
+['sc',"The rocks of the Red Sea and Uweinat mountains are:","among the oldest rocks formed on Earth","the youngest rocks","made only of fossils","made only of sand"],
+['sc',"Basalt is an igneous rock that indicates:","past volcanic activity","a marine environment","a mass extinction","a river"],
+['sc',"Limestone is a sedimentary rock that usually forms:","on the floor of a marine environment","by cooling of magma","under intense heat and pressure","in a volcano"],
+['sc',"A basalt layer over limestone in Abu Rawash indicates that the area was once:","covered by sea water that retreated, followed by volcanic eruptions","a desert only","a glacier","a forest"],
+['sc',"Marine fossils found on high peaks of the Himalayan mountains indicate that the area:","was once a sea floor uplifted by tectonic plate collision","was always a mountain","was a desert","was a forest"],
+['sc',"A fossil type present in a rock layer worldwide and then completely absent from higher layers indicates:","the extinction of those organisms","the birth of new organisms","nothing","rainfall"],
+['sc',"The relative age of a rock determines:","whether the rock is older or younger than another rock, without determining its age in years","its exact age in years","its colour","its weight"],
+['sc',"The Law of Superposition states that in an undisturbed sequence of sedimentary layers:","the oldest layers are at the bottom and the youngest at the top","the oldest layers are at the top","all layers are the same age","layers are random"],
+['sc',"Index fossils are fossils of organisms that:","lived for a short period of time and were widely distributed geographically before becoming extinct","lived for millions of years in one place","are alive today","lived only in the sea floor"],
+['sc',"Which is an example of an index fossil?","Trilobite fossils","Amber","Petrified wood","Mammoth in ice"],
+['sc',"Index fossils are used to:","match rock layers in distant areas and determine their relative ages","measure voltage","find water","grow plants"],
+['sc',"When the same index fossil is found in two distant rock layers, the two layers:","have the same relative age","are of different ages","are both igneous","are both oldest"],
+['sc',"In a rock sequence, the layer below the layer containing an index fossil is:","older","younger","the same age","not a rock"],
+['sc',"In a rock sequence, the layer above the layer containing an index fossil is:","younger","older","the same age","made of ice"],
+['sc',"Scientists use two main methods to determine the age of rocks:","relative age and absolute age","hot and cold age","new and old age","big and small age"],
+['sc',"Absolute age is determined using:","radioactivity","colour","weight","sound"],
+['sc',"Uranium-238 and carbon-14 are examples of:","unstable radioactive elements","stable gases","index fossils","sedimentary rocks"],
+['sc',"The half-life of a radioactive element is:","the time required for half the quantity of the element to decay","the time to double the quantity","the time to melt a rock","the age of Earth"],
+['sc',"Scientists calculate the exact time since a rock formed by measuring:","the amount of radioactive element remaining and the quantity of its decay product","the colour of the rock","the size of the rock","the weight of the fossil only"],
+['sc',"Zircon crystals in some rocks in the Jack Hills of Australia are accurate geologic clocks because of their extreme hardness and the uranium they contain, which decays over time into:","lead","iron","carbon","oxygen"],
+['sc',"Some zircon crystals studied are about 4.4 billion years old. Recent studies indicate that Earth is about:","4.6 billion years old","4.4 million years old","1 billion years old","46 billion years old"],
+['sc',"Lesson 2 Assessment: What is meant by the geologic time scale?","A division of Earth's history into time periods","A device used to measure time in the past","A method for determining rock density","A table showing the order of Earth's layers"],
+['sc',"Lesson 2 Assessment: Which is a characteristic of index fossils?","Wide geographic distribution and a short time range","Limited distribution in one region","Found in layers belonging to several geologic periods","Found in igneous and metamorphic rocks"],
+['sc',"Lesson 2 Assessment: Which is an accurate method for determining the age of a rock sample in years?","Radioactive decay","Law of Superposition","Index fossils","Comparative anatomy"],
+['sc',"A dinosaur fossil is in a lower layer (X) and a mammal fossil in an overlying layer (Y) of an undisturbed sequence. What can be concluded?","Rock layer X is older than rock layer Y","Mammals appeared on Earth before dinosaurs","Rock layer Y is older than rock layer X","Dinosaurs were heavier than mammals"],
+['sc',"If a rock sample contains only 50% of the original quantity of a radioactive element, how many half-lives have passed?","One half-life","Two half-lives","Three half-lives","Four half-lives"],
+['sc',"Marine fossils found in a present-day desert region indicate that:","the region was once covered by water","destructive earthquakes occurred in the region","Earth's surface has not changed since it formed","the organisms moved to the desert"]);
+QU["The rock record is:"]='su4';
+QU["Together, the rock record and the fossil record help scientists:"]='su4';
+QU["The geologic time scale divides Earth's history into time units based on:"]='su4';
+QU["The units of the geologic time scale from largest to smallest are:"]='su4';
+QU["The largest unit of geologic time is:"]='su4';
+QU["Each eon is divided into several:"]='su4';
+QU["Each era is divided into several:"]='su4';
+QU["Each period is subdivided into several:"]='su4';
+QU["The Phanerozoic Eon is divided into how many eras?"]='su4';
+QU["Which of these is an era of the Phanerozoic Eon?"]='su4';
+QU["Earth's age is about:"]='su4';
+QU["In the book's figure, which eon is the oldest, with formation of Earth, intense volcanic activity and no life?"]='su4';
+QU["In the book's figure, the Archean Eon shows:"]='su4';
+QU["In the book's figure, the Proterozoic Eon shows:"]='su4';
+QU["In the book's figure, the Phanerozoic Eon shows:"]='su4';
+QU["According to the book's figure, the Cenozoic Era is:"]='su4';
+QU["According to the book's figure, the Mesozoic Era is:"]='su4';
+QU["According to the book's figure, the Paleozoic Era is:"]='su4';
+QU["Igneous rocks such as granite form through:"]='su4';
+QU["Metamorphic rocks form under:"]='su4';
+QU["The rocks of the Red Sea and Uweinat mountains are:"]='su4';
+QU["Basalt is an igneous rock that indicates:"]='su4';
+QU["Limestone is a sedimentary rock that usually forms:"]='su4';
+QU["A basalt layer over limestone in Abu Rawash indicates that the area was once:"]='su4';
+QU["Marine fossils found on high peaks of the Himalayan mountains indicate that the area:"]='su4';
+QU["A fossil type present in a rock layer worldwide and then completely absent from higher layers indicates:"]='su4';
+QU["The relative age of a rock determines:"]='su4';
+QU["The Law of Superposition states that in an undisturbed sequence of sedimentary layers:"]='su4';
+QU["Index fossils are fossils of organisms that:"]='su4';
+QU["Which is an example of an index fossil?"]='su4';
+QU["Index fossils are used to:"]='su4';
+QU["When the same index fossil is found in two distant rock layers, the two layers:"]='su4';
+QU["In a rock sequence, the layer below the layer containing an index fossil is:"]='su4';
+QU["In a rock sequence, the layer above the layer containing an index fossil is:"]='su4';
+QU["Scientists use two main methods to determine the age of rocks:"]='su4';
+QU["Absolute age is determined using:"]='su4';
+QU["Uranium-238 and carbon-14 are examples of:"]='su4';
+QU["The half-life of a radioactive element is:"]='su4';
+QU["Scientists calculate the exact time since a rock formed by measuring:"]='su4';
+QU["Zircon crystals in some rocks in the Jack Hills of Australia are accurate geologic clocks because of their extreme hardness and the uranium they contain, which decays over time into:"]='su4';
+QU["Some zircon crystals studied are about 4.4 billion years old. Recent studies indicate that Earth is about:"]='su4';
+QU["Lesson 2 Assessment: What is meant by the geologic time scale?"]='su4';
+QU["Lesson 2 Assessment: Which is a characteristic of index fossils?"]='su4';
+QU["Lesson 2 Assessment: Which is an accurate method for determining the age of a rock sample in years?"]='su4';
+QU["A dinosaur fossil is in a lower layer (X) and a mammal fossil in an overlying layer (Y) of an undisturbed sequence. What can be concluded?"]='su4';
+QU["If a rock sample contains only 50% of the original quantity of a radioactive element, how many half-lives have passed?"]='su4';
+QU["Marine fossils found in a present-day desert region indicate that:"]='su4';
+QS.push(['sc',"Adaptation to new and different environments (deep sea, forests, deserts) leads to:","the evolution of different species, each adapted to its own environment","the disappearance of all species","no change","only fossils"],
+['sc',"Which of these is one of the explanations for the diversity of life forms over time?","Accumulated genetic mutations within a class of organisms","Building museums","Making fossil models","Digging sand"],
+['sc',"Geographical isolation is:","the separation of a group of organisms from the rest of their species by a natural barrier","the mixing of all species","a type of fossil","a kind of rock"],
+['sc',"Which is an example of a natural barrier that causes geographical isolation?","A mountain range, wide river or deep valley","A classroom","A garden","A small toy"],
+['sc',"In geographical isolation, the first step is:","interruption of gene flow, as mating between the two groups stops","emergence of a new species","natural selection","fossil formation"],
+['sc',"In geographical isolation, after gene flow stops, each group:","accumulates independent mutations and evolves independently","becomes identical to the other","dies out","stops changing"],
+['sc',"Over time, geographical isolation may produce:","different species from a single species","a single species from many species","only fossils","new planets"],
+['sc',"True or false: Geographical isolation is one of the main causes of mass extinction.","False","True","Only in deserts","Only in oceans"],
+['sc',"True or false: The fossil record denies any evolutionary link between the Asian elephant and the extinct mammoth.","False","True","Only for mammoths","Only for elephants"],
+['sc',"The cross-cutting concept 'Change and Stability' says that Earth and its life forms have undergone many changes, while:","some rock structures and formations remained relatively stable","nothing changed","all rocks changed","no life exists"],
+['sc',"Comparative anatomy is:","studying similarities and differences in body structures of different species","studying rocks only","measuring time","making clay models"],
+['sc',"Homologous structures are:","organs that share the same basic structure, though their functions may differ","organs with similar function but different structure","fossils in amber","footprints"],
+['sc',"Which is an example of homologous structures?","The human arm, bat wing and whale flipper","A butterfly wing and a bird wing","A bat wing and an insect wing","A fish fin and a bat wing"],
+['sc',"The similar bone structure of the human arm, bat wing and whale flipper helps scientists classify these organisms as:","mammals","reptiles","insects","fish"],
+['sc',"Analogous structures are:","structures similar in function but not in structure","structures similar in structure and function","fossils","rocks"],
+['sc',"Which is an example of analogous structures?","Wings of the pterosaur, bat and butterfly","Human arm and whale flipper","Human arm and bat wing","Two human arms"],
+['sc',"The wing of a pterosaur is supported by:","a single long finger attached to a skin membrane","four long spread fingers","bones and muscles of the exoskeleton","feathers"],
+['sc',"A bat wing is supported by:","four long spread fingers like umbrella ribs","a single long finger","the exoskeleton","feathers only"],
+['sc',"In insects, the wing is:","an extension of the exoskeleton that contains no bones or muscles","supported by bones","supported by fingers","made of feathers"],
+['sc',"Insect wings are moved by:","thoracic muscles","finger bones","fins","tail muscles"],
+['sc',"The presence of a wing in pterosaur, bat and butterfly indicates:","adaptation to similar environments, not a shared evolutionary origin","a recent common ancestor","they are the same species","they are all mammals"],
+['sc',"The more similar the internal structures of two species are:","the closer their evolutionary relationship","the more distant their relationship","the less related","the same age"],
+['sc',"Fossils show that modern birds share many traits with a group of carnivorous dinosaurs called:","theropods","mammoths","ammonites","trilobites"],
+['sc',"Comparative anatomy helps trace how organs evolved. For example, jaw bones in reptiles evolved into:","middle-ear bones in mammals","wings in insects","fins in fish","feathers"],
+['sc',"Reconstructing an extinct organism, for example Archaeopteryx, is done by:","comparing its skeleton with that of animals living today","guessing only","using a microscope only","reading old stories"],
+['sc',"Archaeopteryx went extinct about:","150 million years ago","66 million years ago","1 million years ago","1000 years ago"],
+['sc',"Archaeopteryx is an example of:","a transitional fossil","a trace fossil","a mold fossil","a petrified fossil"],
+['sc',"Archaeopteryx had teeth and a bony tail like reptiles, and:","feathered wings like birds","fins like fish","fur like mammals","an exoskeleton"],
+['sc',"Lesson 1 Assessment: What is a fossil?","Preserved remains of organisms that lived in the distant past","The remains of an organism that lived recently","Layers of sedimentary rock","Minerals found beneath Earth's surface"],
+['sc',"Lesson 1 Assessment: Which of the following is an example of homologous structures?","A whale flipper and a human arm","A butterfly wing and a bird wing","A bat wing and an insect wing","A fish fin and a bat wing"],
+['sc',"Lesson 1 Assessment: One flying organism has a wing supported by bones, another has a wing that is an extension of the exoskeleton. What can be inferred?","They do not share a recent common ancestor","They have evolutionary links","Both evolved from one species through geographical isolation","Both evolved from one species through genetic mutations"],
+['sc',"Lesson 1 Assessment: Which fossil is the best choice for obtaining an intact soft-tissue sample from an extinct organism?","An entire body fossil preserved in ice","A mold fossil in limestone","A footprint fossil in hardened mud","A petrified fossil of the organism"],
+['sc',"Lesson 1 Assessment: Which factor may lead to mass extinction?","Severe environmental changes","Geographical isolation","Abundant food","Increased biodiversity"],
+['sc',"Petrified tree trunks found in a dry desert region lead us to conclude that the region:","was once humid and became dry over time","was always dry","was always under the sea","was always cold"],
+['sc',"Lesson 2 of Unit 4 is called:","Geologic Time","The Fossil Record","Heredity","Artificial Selection"]);
+QU["Adaptation to new and different environments (deep sea, forests, deserts) leads to:"]='su4';
+QU["Which of these is one of the explanations for the diversity of life forms over time?"]='su4';
+QU["Geographical isolation is:"]='su4';
+QU["Which is an example of a natural barrier that causes geographical isolation?"]='su4';
+QU["In geographical isolation, the first step is:"]='su4';
+QU["In geographical isolation, after gene flow stops, each group:"]='su4';
+QU["Over time, geographical isolation may produce:"]='su4';
+QU["True or false: Geographical isolation is one of the main causes of mass extinction."]='su4';
+QU["True or false: The fossil record denies any evolutionary link between the Asian elephant and the extinct mammoth."]='su4';
+QU["The cross-cutting concept 'Change and Stability' says that Earth and its life forms have undergone many changes, while:"]='su4';
+QU["Comparative anatomy is:"]='su4';
+QU["Homologous structures are:"]='su4';
+QU["Which is an example of homologous structures?"]='su4';
+QU["The similar bone structure of the human arm, bat wing and whale flipper helps scientists classify these organisms as:"]='su4';
+QU["Analogous structures are:"]='su4';
+QU["Which is an example of analogous structures?"]='su4';
+QU["The wing of a pterosaur is supported by:"]='su4';
+QU["A bat wing is supported by:"]='su4';
+QU["In insects, the wing is:"]='su4';
+QU["Insect wings are moved by:"]='su4';
+QU["The presence of a wing in pterosaur, bat and butterfly indicates:"]='su4';
+QU["The more similar the internal structures of two species are:"]='su4';
+QU["Fossils show that modern birds share many traits with a group of carnivorous dinosaurs called:"]='su4';
+QU["Comparative anatomy helps trace how organs evolved. For example, jaw bones in reptiles evolved into:"]='su4';
+QU["Reconstructing an extinct organism, for example Archaeopteryx, is done by:"]='su4';
+QU["Archaeopteryx went extinct about:"]='su4';
+QU["Archaeopteryx is an example of:"]='su4';
+QU["Archaeopteryx had teeth and a bony tail like reptiles, and:"]='su4';
+QU["Lesson 1 Assessment: What is a fossil?"]='su4';
+QU["Lesson 1 Assessment: Which of the following is an example of homologous structures?"]='su4';
+QU["Lesson 1 Assessment: One flying organism has a wing supported by bones, another has a wing that is an extension of the exoskeleton. What can be inferred?"]='su4';
+QU["Lesson 1 Assessment: Which fossil is the best choice for obtaining an intact soft-tissue sample from an extinct organism?"]='su4';
+QU["Lesson 1 Assessment: Which factor may lead to mass extinction?"]='su4';
+QU["Petrified tree trunks found in a dry desert region lead us to conclude that the region:"]='su4';
+QU["Lesson 2 of Unit 4 is called:"]='su4';
+QS.push(['sc',"Unit 4 of the Science book is called:","Dating Planet Earth","Variation of Traits in Living Organisms","Electricity and Magnetism","Smoking and Its Hazards"],
+['sc',"Fossils are:","the remains or traces of organisms that lived in ancient geologic times","living animals","new rocks","fresh plants"],
+['sc',"Fossils usually form when an organism is:","rapidly buried after death in a medium that protects it from decomposition","left in the open air","eaten by predators","burned"],
+['sc',"Which of these is a medium in which fossils can be preserved?","Amber","Cotton","Plastic","Iron"],
+['sc',"Amber is a material formed by the hardening of:","resin, a sticky substance secreted by some trees","tar","clay","ice"],
+['sc',"Permafrost is:","a frozen layer of ground that remains without melting for prolonged periods","a type of sand","a hardened resin","a kind of oil"],
+['sc',"Natural tar is:","a form of crude oil","hardened resin","frozen ground","limestone"],
+['sc',"Sediments are:","fragments of clay, sand, or limestone","frozen ground","hardened resin","crude oil"],
+['sc',"Body fossils include:","parts of an organism's body such as bones, teeth, shells, tree trunks and leaves","footprints only","burrows only","tracks only"],
+['sc',"Insects trapped in amber are an example of:","body fossils","trace fossils","mold fossils","petrified fossils only"],
+['sc',"Mammoths preserved in ice are an example of:","body fossils","trace fossils","cast fossils","petrified wood"],
+['sc',"Trace fossils include:","footprints, tracks, burrows or coprolites that indicate an organism's behaviour or feeding habits","bones and teeth","whole insects in amber","shells only"],
+['sc',"A dinosaur footprint is an example of:","a trace fossil","a body fossil","a petrified fossil","a cast"],
+['sc',"A mold fossil is:","an impression of the organism's external surface preserved in rock","the shape of the internal cavity of a shell","a solid tree trunk","a footprint"],
+['sc',"A cast fossil represents:","the shape of the internal cavity of an organism's shell","the outer impression","a footprint","a frozen animal"],
+['sc',"A cast forms when the cavity is filled with:","mineral solutions such as silica or calcite, or sand and clay sediments","water only","air","oil"],
+['sc',"The book gives ammonites as an example of:","mold and cast fossils","body fossils in ice","petrified fossils","trace fossils"],
+['sc',"In petrified fossils, which minerals gradually replace the organic matter?","Silica or calcium carbonate","Iron and copper","Gold and silver","Salt only"],
+['sc',"Where is the Petrified Forest located, according to the book?","In Cairo Governorate","In Aswan","In Alexandria","In Fayoum"],
+['sc',"The fossil record refers to:","the collection of all fossils naturally preserved in rock layers or other media and then discovered","a book of fossil names","a museum in Cairo only","a type of rock"],
+['sc',"In an undisturbed rock sequence, the deep layers are:","older than the surface layers","younger than the surface layers","the same age","made of ice"],
+['sc',"Fossils of invertebrates are found in deeper rock layers than fossils of vertebrates. This indicates that:","most invertebrates appeared on Earth before vertebrates","vertebrates appeared first","they appeared together","invertebrates never existed"],
+['sc',"In a mass extinction:","a huge number of species die out in a relatively short period of time","one species dies","new species appear","rocks disappear"],
+['sc',"The mass extinction that happened about 66 million years ago wiped out about what percentage of all species, including most dinosaurs?","75%","10%","25%","100%"],
+['sc',"Which of these is a hypothesis for mass extinctions mentioned in the book?","Cosmic catastrophes such as meteorite impacts","Too many fossils","Museum visits","Ice cream"],
+['sc',"Which of these is a hypothesis for mass extinctions mentioned in the book?","Massive volcanic activity","Planting trees","Building roads","Making clay models"],
+['sc',"Which of these is a hypothesis for mass extinctions mentioned in the book?","Severe climate changes and shifts in atmospheric composition","Better food","More rain only","New books"],
+['sc',"Palaeontology works together with anatomy and genetics to:","identify links between ancient organisms and those living today","build machines","measure voltage","grow plants"],
+['sc',"According to the book, the closest relative of the extinct mammoth is:","the modern Asian elephant","the giraffe","the horse","the whale"],
+['sc',"Fossil skeletons of primitive whales in Wadi Al-Hitan in Fayoum indicate that the region was once:","covered by an ancient sea","a desert always","a snowy mountain","a city"],
+['sc',"The Petrified Forest in Cairo indicates that the region was once:","a humid forest, and the climate has changed from humid to dry","an ocean","a glacier","a farm"],
+['sc',"Fossil model (A) in Activity 2, the impression of a shell in dry clay, represents which type of fossil?","A mold fossil","A cast fossil","A body fossil","A petrified fossil"],
+['sc',"Fossil model (B) in Activity 2, the plaster poured into the clay impression, represents which type of fossil?","A cast fossil","A mold fossil","A trace fossil","A body fossil"],
+['sc',"The Egyptian Geological Museum in Cairo contains samples of:","igneous, metamorphic and sedimentary rocks and fossils of animals and plants","only modern clothes","only paintings","only books"]);
+QU["Unit 4 of the Science book is called:"]='su4';
+QU["Fossils are:"]='su4';
+QU["Fossils usually form when an organism is:"]='su4';
+QU["Which of these is a medium in which fossils can be preserved?"]='su4';
+QU["Amber is a material formed by the hardening of:"]='su4';
+QU["Permafrost is:"]='su4';
+QU["Natural tar is:"]='su4';
+QU["Sediments are:"]='su4';
+QU["Body fossils include:"]='su4';
+QU["Insects trapped in amber are an example of:"]='su4';
+QU["Mammoths preserved in ice are an example of:"]='su4';
+QU["Trace fossils include:"]='su4';
+QU["A dinosaur footprint is an example of:"]='su4';
+QU["A mold fossil is:"]='su4';
+QU["A cast fossil represents:"]='su4';
+QU["A cast forms when the cavity is filled with:"]='su4';
+QU["The book gives ammonites as an example of:"]='su4';
+QU["In petrified fossils, which minerals gradually replace the organic matter?"]='su4';
+QU["Where is the Petrified Forest located, according to the book?"]='su4';
+QU["The fossil record refers to:"]='su4';
+QU["In an undisturbed rock sequence, the deep layers are:"]='su4';
+QU["Fossils of invertebrates are found in deeper rock layers than fossils of vertebrates. This indicates that:"]='su4';
+QU["In a mass extinction:"]='su4';
+QU["The mass extinction that happened about 66 million years ago wiped out about what percentage of all species, including most dinosaurs?"]='su4';
+QU["Which of these is a hypothesis for mass extinctions mentioned in the book?"]='su4';
+QU["Which of these is a hypothesis for mass extinctions mentioned in the book?"]='su4';
+QU["Which of these is a hypothesis for mass extinctions mentioned in the book?"]='su4';
+QU["Palaeontology works together with anatomy and genetics to:"]='su4';
+QU["According to the book, the closest relative of the extinct mammoth is:"]='su4';
+QU["Fossil skeletons of primitive whales in Wadi Al-Hitan in Fayoum indicate that the region was once:"]='su4';
+QU["The Petrified Forest in Cairo indicates that the region was once:"]='su4';
+QU["Fossil model (A) in Activity 2, the impression of a shell in dry clay, represents which type of fossil?"]='su4';
+QU["Fossil model (B) in Activity 2, the plaster poured into the clay impression, represents which type of fossil?"]='su4';
+QU["The Egyptian Geological Museum in Cairo contains samples of:"]='su4';
+QS.push(['sc',"Natural selection is called a cumulative process because:","it occurs over successive generations and leads to gradual change in population traits","it happens in one day","it happens only in humans","it never changes anything"],
+['sc',"Artificial selection is a process in which:","humans select plants or animals with desirable traits and breed them","the environment selects the strongest","animals choose their own mates only","genes are destroyed"],
+['sc',"A farmer selects the cows with the highest milk production and breeds them. This is:","artificial selection","natural selection","mutation","migration"],
+['sc',"Which is an example of artificial selection?","Selecting hens with higher egg-laying rates","Moths becoming darker because of pollution","Birds migrating in winter","Fur colour changing in winter"],
+['sc',"Which is an example of artificial selection?","Selecting plants that produce larger fruits","A thick fur helping an animal in a cold place","Predators eating slow rabbits","Lichens disappearing from trees"],
+['sc',"In natural selection, what drives the selection process?","The environment","Humans","Farmers","Scientists"],
+['sc',"In artificial selection, what drives the selection process?","Humans","The environment","Predators","The weather"],
+['sc',"Natural selection usually occurs:","gradually over long periods","in a very short time","only in a laboratory","only in farms"],
+['sc',"Compared with natural selection, change in artificial selection may occur:","in a relatively short period of time","over millions of years only","never","only in wild animals"],
+['sc',"Natural selection is associated with:","survival and adaptation","meeting human needs and interests","tissue culture","gene banks"],
+['sc',"Artificial selection is associated with:","meeting human needs and interests","survival and adaptation only","pollution","predators"],
+['sc',"Artificial selection techniques are classified into:","traditional and modern techniques","old and new animals","natural and wild techniques","big and small techniques"],
+['sc',"Which is a traditional artificial selection technique?","Crossbreeding good breeds and selecting the best plants for cultivation","Gamete preservation","Tissue culture","Gene banks"],
+['sc',"Which is a modern artificial selection technique?","Gamete preservation","Crossbreeding only","Selecting the largest fruit by hand","Choosing plants by colour only"],
+['sc',"Tissue culture helps to produce:","disease-free plants","new planets","fossils","dark moths"],
+['sc',"Gene banks preserve:","important gametes, cells and valuable breeds","only water","only rocks","fossils"],
+['sc',"A possible hazard of artificial selection is that it may:","reduce genetic diversity","increase genetic diversity always","stop reproduction","cause rain"],
+['sc',"Why do humans seek to preserve beneficial inherited traits in plants and animals?","They improve production, preserve superior breeds and support food security","To make animals smaller","To stop reproduction","To reduce food"],
+['sc',"What is meant by the carrying capacity of an environment?","The maximum number of individuals of a species that the environment can sustainably support","The minimum number of individuals that can survive","The reproduction rate of a population","The number of predators"],
+['sc',"Which of the following is an environmental factor affecting population growth?","Amount of available food","Fur colour","Beak shape","Genetic diversity"],
+['sc',"Which environmental factor prevents exponential growth from continuing indefinitely?","Environmental resistance","Adaptation","Increase in resources","Carrying capacity"],
+['sc',"Which trait helps an organism survive in a cold environment?","Thick fur","Short neck","Sharp eyesight","Ability to swim"],
+['sc',"One purpose of artificial selection is:","increasing agricultural crop production","reducing the number of predators","helping less-adapted individuals survive","increasing genetic variation within a population"],
+['sc',"Which is an example of artificial selection?","Breeding cows with the highest milk production","Increase in dark-coloured moths after pollution","Bird migration in winter","Change in fur colour of animals in winter"]);
+QU["Natural selection is called a cumulative process because:"]='su3';
+QU["Artificial selection is a process in which:"]='su3';
+QU["A farmer selects the cows with the highest milk production and breeds them. This is:"]='su3';
+QU["Which is an example of artificial selection?"]='su3';
+QU["Which is an example of artificial selection?"]='su3';
+QU["In natural selection, what drives the selection process?"]='su3';
+QU["In artificial selection, what drives the selection process?"]='su3';
+QU["Natural selection usually occurs:"]='su3';
+QU["Compared with natural selection, change in artificial selection may occur:"]='su3';
+QU["Natural selection is associated with:"]='su3';
+QU["Artificial selection is associated with:"]='su3';
+QU["Artificial selection techniques are classified into:"]='su3';
+QU["Which is a traditional artificial selection technique?"]='su3';
+QU["Which is a modern artificial selection technique?"]='su3';
+QU["Tissue culture helps to produce:"]='su3';
+QU["Gene banks preserve:"]='su3';
+QU["A possible hazard of artificial selection is that it may:"]='su3';
+QU["Why do humans seek to preserve beneficial inherited traits in plants and animals?"]='su3';
+QU["What is meant by the carrying capacity of an environment?"]='su3';
+QU["Which of the following is an environmental factor affecting population growth?"]='su3';
+QU["Which environmental factor prevents exponential growth from continuing indefinitely?"]='su3';
+QU["Which trait helps an organism survive in a cold environment?"]='su3';
+QU["One purpose of artificial selection is:"]='su3';
+QU["Which is an example of artificial selection?"]='su3';
+QS.push(['sc',"A population is:","a group of individuals of the same species that can reproduce with one another and live in the same place at the same time","all the living things in a forest","one single organism","a group of different species"],
+['sc',"In the rabbit example, what happens first when the rabbits are introduced into a new environment rich in food?","They acclimate to the new environment","Their population collapses","They leave","They stop eating"],
+['sc',"In the rabbit example, why does the population increase rapidly?","Food is abundant","There are many predators","There is no water","The rabbits are sick"],
+['sc',"In the rabbit example, why does the population growth rate slow down?","Food resources deplete and competition for resources increases","The rabbits get bigger","Rain falls","The rabbits move away"],
+['sc',"In the rabbit example, the population finally reaches:","a state of relative stability in balance with the environment","extinction","unlimited growth","zero growth at the start"],
+['sc',"The four main phases of the population growth curve are:","lag, exponential growth, slow down, stationary phase","birth, life, age, death","spring, summer, autumn, winter","start, middle, end, repeat"],
+['sc',"In which phase of the growth curve does the number of individuals increase rapidly?","Exponential growth phase","Lag phase","Stationary phase","Slow down phase"],
+['sc',"The stationary phase of the growth curve is when the population reaches:","the carrying capacity","zero","double the carrying capacity","its first individual"],
+['sc',"Under ideal conditions, the number of individuals can multiply rapidly. This is called:","exponential growth","slow growth","negative growth","stationary growth"],
+['sc',"Exponential growth can be written as:","2^1, 2^2, 2^3, 2^4 ...","1, 2, 3, 4 ...","2, 4, 6, 8 ... by adding 2","1, 1, 1, 1 ..."],
+['sc',"Why does population growth not continue indefinitely in nature?","Environmental resources such as food, water and space are limited","Animals stop being born by law","The sun gets weaker","Because of magnets"],
+['sc',"Factors that limit population growth are called:","environmental resistance","carrying capacity","natural selection","genetic variation"],
+['sc',"Which of these is an example of environmental resistance?","Depletion of resources","Abundant food","Extra space","A mild climate"],
+['sc',"Which of these is an example of environmental resistance?","Rapid spread of diseases and parasites","More food","Rain after drought","A new nest"],
+['sc',"The carrying capacity of an environment is:","the maximum number of individuals of a species that the environment can support continuously without degrading its resources","the number of species in a forest","the weight of the animals","the birth rate"],
+['sc',"Why is determining the carrying capacity important in nature reserves?","To prevent excessive increase or sharp decline in population size and keep the ecosystem balanced","To increase hunting","To sell the land","To measure rainfall"],
+['sc',"The two main types of factors that affect population growth are:","environmental factors and genetic factors","food and water only","predators and prey only","heat and light only"],
+['sc',"Environmental factors include:","all the living (biotic) and non-living (abiotic) components in the organism's environment","only living things","only temperature","only genes"],
+['sc',"Which of these is one of the most important environmental factors?","Food, water, temperature, diseases, predators and space","Colour of the sky","The name of the animal","The size of the moon"],
+['sc',"When the environment flourishes, the population size:","increases","decreases","stops forever","disappears"],
+['sc',"When the environment degrades, the population size:","declines because of reduced reproduction or increased death rates","increases rapidly","stays unchanged always","doubles"],
+['sc',"Genetic factors are responsible for:","inherited traits that affect an organism's ability to adapt, survive and reproduce","the amount of rainfall","the temperature","the amount of food"],
+['sc',"Which of these is an inherited trait that can affect survival?","Disease resistance","The amount of rain","The type of soil","A new road"],
+['sc',"A decrease in the fish population of a lake due to water pollution is an example of:","an environmental factor","a genetic factor","natural selection only","artificial selection"],
+['sc',"Some birds survive because their strong beaks help them crack hard seeds. This is an example of:","a genetic factor","an environmental factor only","pollution","a disease"],
+['sc',"Natural selection is a process that explains:","how populations evolve over time","how rocks break","how electricity flows","how the Earth moves"],
+['sc',"In natural selection, individuals with beneficial traits suited to their environment are:","more likely to survive and reproduce","less likely to survive","always the biggest","always the fastest"],
+['sc',"Natural selection means that the environment:","selects from the traits individuals already have","gives organisms new traits","changes the genes directly","creates new species instantly"],
+['sc',"Over successive generations, natural selection makes the proportion of beneficial traits:","increase","decrease","stay zero","disappear"],
+['sc',"Before the Industrial Revolution, light-coloured moths were less visible to predators because tree trunks were:","light-coloured and covered with lichens","dark and bare","red","blue"],
+['sc',"After the Industrial Revolution, why did dark-coloured moths increase in number?","Pollution darkened the tree trunks, so dark moths were less visible to predators","They ate more","They became bigger","They moved to a new country"],
+['sc',"Lichens are organisms formed through a symbiotic relationship between:","a fungus and a unicellular alga or cyanobacterium","two animals","a plant and an insect","two fungi only"],
+['sc',"Lichens are used as environmental bioindicators because their presence or absence shows:","the quality of air and pollution level","the temperature of water","the age of trees","the time of day"],
+['sc',"In the rabbit predation example (60 fast and 40 slow rabbits), after predation 50 fast and 10 slow remain. What does this show about natural selection?","Fast-moving rabbits were more likely to survive, so the fast trait became more common","Slow rabbits survived better","Predators caused no change","Both types were equally affected"]);
+QU["A population is:"]='su3';
+QU["In the rabbit example, what happens first when the rabbits are introduced into a new environment rich in food?"]='su3';
+QU["In the rabbit example, why does the population increase rapidly?"]='su3';
+QU["In the rabbit example, why does the population growth rate slow down?"]='su3';
+QU["In the rabbit example, the population finally reaches:"]='su3';
+QU["The four main phases of the population growth curve are:"]='su3';
+QU["In which phase of the growth curve does the number of individuals increase rapidly?"]='su3';
+QU["The stationary phase of the growth curve is when the population reaches:"]='su3';
+QU["Under ideal conditions, the number of individuals can multiply rapidly. This is called:"]='su3';
+QU["Exponential growth can be written as:"]='su3';
+QU["Why does population growth not continue indefinitely in nature?"]='su3';
+QU["Factors that limit population growth are called:"]='su3';
+QU["Which of these is an example of environmental resistance?"]='su3';
+QU["Which of these is an example of environmental resistance?"]='su3';
+QU["The carrying capacity of an environment is:"]='su3';
+QU["Why is determining the carrying capacity important in nature reserves?"]='su3';
+QU["The two main types of factors that affect population growth are:"]='su3';
+QU["Environmental factors include:"]='su3';
+QU["Which of these is one of the most important environmental factors?"]='su3';
+QU["When the environment flourishes, the population size:"]='su3';
+QU["When the environment degrades, the population size:"]='su3';
+QU["Genetic factors are responsible for:"]='su3';
+QU["Which of these is an inherited trait that can affect survival?"]='su3';
+QU["A decrease in the fish population of a lake due to water pollution is an example of:"]='su3';
+QU["Some birds survive because their strong beaks help them crack hard seeds. This is an example of:"]='su3';
+QU["Natural selection is a process that explains:"]='su3';
+QU["In natural selection, individuals with beneficial traits suited to their environment are:"]='su3';
+QU["Natural selection means that the environment:"]='su3';
+QU["Over successive generations, natural selection makes the proportion of beneficial traits:"]='su3';
+QU["Before the Industrial Revolution, light-coloured moths were less visible to predators because tree trunks were:"]='su3';
+QU["After the Industrial Revolution, why did dark-coloured moths increase in number?"]='su3';
+QU["Lichens are organisms formed through a symbiotic relationship between:"]='su3';
+QU["Lichens are used as environmental bioindicators because their presence or absence shows:"]='su3';
+QU["In the rabbit predation example (60 fast and 40 slow rabbits), after predation 50 fast and 10 slow remain. What does this show about natural selection?"]='su3';
+QS.push(['sc',"Cross two RrYy plants (round yellow hybrids). How many possible gamete combinations are there in the Punnett square?","16","4","8","9"],
+['sc',"Each RrYy plant produces how many types of gametes with equal probability?","Four: RY, Ry, rY, ry","Two","One","Eight"],
+['sc',"When two dihybrid plants (RrYy x RrYy) are crossed, the phenotype ratio of the second generation is:","9 : 3 : 3 : 1","3 : 1","1 : 1 : 1 : 1","1 : 2 : 1"],
+['sc',"In the RrYy x RrYy cross, how many out of 16 offspring show both dominant traits (round, yellow)?","9","3","1","4"],
+['sc',"In the RrYy x RrYy cross, how many out of 16 offspring show both recessive traits (wrinkled, green)?","1","3","9","4"],
+['sc',"Crossing a purebred round yellow (RRYY) with a purebred wrinkled green (rryy) gives an F1 generation that is:","all round and yellow (RrYy)","all wrinkled and green","half round, half wrinkled","9 : 3 : 3 : 1"],
+['sc',"In the two-trait cross, the trait of seed shape is inherited independently of the trait of seed colour. Among the second generation the round : wrinkled ratio is:","3 : 1","9 : 1","1 : 1","1 : 3"],
+['sc',"Genetic diversity helps humans to:","adapt to different environmental conditions","stop growing","avoid all diseases","look identical"],
+['sc',"Every human has a unique ___ that determines his or her inherited traits.","genetic structure","blood type only","name","school"],
+['sc',"Genes that carry mutations or genetic disorders can lead to:","genetic diseases","immunity to all diseases","faster growth only","nothing"],
+['sc',"If both parents are healthy carriers (Rr x Rr) of a recessive genetic disorder, the expected percentage of children who are healthy and NOT carriers is:","25%","50%","75%","100%"],
+['sc',"If both parents are healthy carriers (Rr x Rr), the expected percentage of children who are carriers but show no symptoms is:","50%","25%","75%","0%"],
+['sc',"If both parents are healthy carriers (Rr x Rr), the probability of a child born with the disease is:","25%","50%","75%","0%"],
+['sc',"In many inherited diseases, the disease-causing allele is:","recessive","dominant","always absent","a gamete"],
+['sc',"A carrier of a recessive disease is a person who:","has one disease allele and one normal allele and appears healthy","has two disease alleles","has no alleles","always shows symptoms"],
+['sc',"A child is affected by a recessive inherited disease only if the child inherits:","two disease-causing alleles, one from each parent","one disease allele only","no alleles","a normal allele from each parent"],
+['sc',"Thalassemia (Mediterranean anaemia) is an inherited disease that affects:","haemoglobin production","bone length","hearing only","hair colour"],
+['sc',"Galactosemia is a rare inherited disease in which the body cannot break down:","galactose","glucose","starch","protein"],
+['sc',"Comprehensive genetic screening is used to:","examine thousands of genes at once for early detection of rare inherited diseases","change genes in a child","treat all diseases","produce new genes"],
+['sc',"Why does the risk of inherited diseases increase in marriage between close relatives?","They share some genes inherited from common ancestors, so both may carry the same recessive disease allele","They live in the same house","They have the same job","They eat the same food"],
+['sc',"Health authorities recommend that couples planning to marry undergo:","medical screening for certain inherited diseases","a school exam","a driving test","nothing"],
+['sc',"Genetic counselling helps families to:","evaluate the probability of inheriting genetic diseases","cure genetic diseases instantly","change their eye colour","choose their baby's gender"],
+['sc',"Which DNA segment carries the genetic information for a specific trait?","A gene","A chromosome","The nucleus","A protein"],
+['sc',"The genotype of a blue-eyed person (brown B is dominant over blue b) is:","bb","BB","Bb","No correct answer"],
+['sc',"Which statement is correct?","Inherited traits are transmitted through gametes","A dominant allele causes the recessive trait to appear","Each individual carries only one allele for each trait","The types of gametes depend on the parents' phenotypes"],
+['sc',"When two hybrid pea plants with yellow seeds are crossed, what percentage of the offspring is expected to have green seeds?","25%","50%","75%","100%"],
+['sc',"Which of the following is an inherited disease?","Thalassemia","Influenza","Common cold","Food poisoning"],
+['sc',"What is the purpose of comprehensive genetic screening?","Early detection of genetic disorders","Treating damaged genes","Modifying undesirable traits","Producing new genes"],
+['sc',"Cross a heterozygous axial-flowered pea plant (Aa) with a terminal-flowered plant (aa). The offspring are expected to be:","50% axial (Aa) and 50% terminal (aa)","all axial","all terminal","75% axial and 25% terminal"],
+['sc',"In pea plants, the allele for axial flowers (A) is dominant. The terminal flower trait is represented by:","a","A","T","t"],
+['sc',"Cross HhBb (curly hair, brown eyes) x hhbb (straight hair, blue eyes). What is the expected phenotypic ratio of the offspring?","1 : 1 : 1 : 1","9 : 3 : 3 : 1","3 : 1","1 : 2 : 1"]);
+QU["Cross two RrYy plants (round yellow hybrids). How many possible gamete combinations are there in the Punnett square?"]='su3';
+QU["Each RrYy plant produces how many types of gametes with equal probability?"]='su3';
+QU["When two dihybrid plants (RrYy x RrYy) are crossed, the phenotype ratio of the second generation is:"]='su3';
+QU["In the RrYy x RrYy cross, how many out of 16 offspring show both dominant traits (round, yellow)?"]='su3';
+QU["In the RrYy x RrYy cross, how many out of 16 offspring show both recessive traits (wrinkled, green)?"]='su3';
+QU["Crossing a purebred round yellow (RRYY) with a purebred wrinkled green (rryy) gives an F1 generation that is:"]='su3';
+QU["In the two-trait cross, the trait of seed shape is inherited independently of the trait of seed colour. Among the second generation the round : wrinkled ratio is:"]='su3';
+QU["Genetic diversity helps humans to:"]='su3';
+QU["Every human has a unique ___ that determines his or her inherited traits."]='su3';
+QU["Genes that carry mutations or genetic disorders can lead to:"]='su3';
+QU["If both parents are healthy carriers (Rr x Rr) of a recessive genetic disorder, the expected percentage of children who are healthy and NOT carriers is:"]='su3';
+QU["If both parents are healthy carriers (Rr x Rr), the expected percentage of children who are carriers but show no symptoms is:"]='su3';
+QU["If both parents are healthy carriers (Rr x Rr), the probability of a child born with the disease is:"]='su3';
+QU["In many inherited diseases, the disease-causing allele is:"]='su3';
+QU["A carrier of a recessive disease is a person who:"]='su3';
+QU["A child is affected by a recessive inherited disease only if the child inherits:"]='su3';
+QU["Thalassemia (Mediterranean anaemia) is an inherited disease that affects:"]='su3';
+QU["Galactosemia is a rare inherited disease in which the body cannot break down:"]='su3';
+QU["Comprehensive genetic screening is used to:"]='su3';
+QU["Why does the risk of inherited diseases increase in marriage between close relatives?"]='su3';
+QU["Health authorities recommend that couples planning to marry undergo:"]='su3';
+QU["Genetic counselling helps families to:"]='su3';
+QU["Which DNA segment carries the genetic information for a specific trait?"]='su3';
+QU["The genotype of a blue-eyed person (brown B is dominant over blue b) is:"]='su3';
+QU["Which statement is correct?"]='su3';
+QU["When two hybrid pea plants with yellow seeds are crossed, what percentage of the offspring is expected to have green seeds?"]='su3';
+QU["Which of the following is an inherited disease?"]='su3';
+QU["What is the purpose of comprehensive genetic screening?"]='su3';
+QU["Cross a heterozygous axial-flowered pea plant (Aa) with a terminal-flowered plant (aa). The offspring are expected to be:"]='su3';
+QU["In pea plants, the allele for axial flowers (A) is dominant. The terminal flower trait is represented by:"]='su3';
+QU["Cross HhBb (curly hair, brown eyes) x hhbb (straight hair, blue eyes). What is the expected phenotypic ratio of the offspring?"]='su3';
+QS.push(['sc',"Genetics is the science that studies:","how genetic information is passed from parents to offspring","how planets move","how rocks form","how electricity flows"],
+['sc',"Genetic material in human cells is a chemical substance called:","DNA (deoxyribonucleic acid)","RNA only","ATP","glucose"],
+['sc',"In a cell, which part contains the genetic material?","The nucleus","The cell wall","The vacuole","The membrane only"],
+['sc',"The DNA molecule coils around protein molecules to form thread-like structures called:","chromosomes","gametes","alleles","enzymes"],
+['sc',"A gene is:","a segment of genetic material that carries information for a specific inherited trait","a whole cell","a type of protein","a type of gamete"],
+['sc',"Which of these is controlled by genes in humans?","Eye colour, hair texture, body height","The language you speak","Your school name","Your clothes"],
+['sc',"Inherited traits are passed from parents to offspring through genes carried by:","gametes","blood","food","skin"],
+['sc',"Gametes (sperm in male and ovum in female) are produced in the gonads through:","meiosis","fertilization","photosynthesis","digestion"],
+['sc',"Each gamete contains how much of the genetic material?","Half","All of it","Double","None"],
+['sc',"During fertilization, the new individual receives:","two copies of each gene, one from each parent","one copy of each gene","only the father's genes","only the mother's genes"],
+['sc',"Each copy of the same gene is called:","an allele","a chromosome","a gamete","a cell"],
+['sc',"For each inherited trait, an individual usually receives how many alleles?","Two: one from the father and one from the mother","One only","Three","Four"],
+['sc',"The allele that is expressed in the phenotype when two different alleles are present is the:","dominant allele","recessive allele","hybrid allele","mutant allele"],
+['sc',"The allele that is completely masked by another allele is the:","recessive allele","dominant allele","pure allele","tall allele"],
+['sc',"When the dominant trait completely masks the contrasting trait, this is known as the principle of:","complete dominance","segregation","fertilization","variation only"],
+['sc',"The inherited trait that appears in an individual and can be observed is the:","phenotype","genotype","gamete","allele"],
+['sc',"The genetic makeup of an individual (the types of alleles he or she carries) is the:","genotype","phenotype","trait","gamete"],
+['sc',"An individual with two identical alleles for a trait is:","homozygous","heterozygous","hybrid","dominant only"],
+['sc',"An individual with two different alleles for a trait is:","heterozygous","homozygous","pure","recessive"],
+['sc',"In genetic notation, the dominant allele is represented by:","a capital letter","a small letter","a number","a star"],
+['sc',"If B is the dominant allele for brown eyes and b is the recessive allele for blue eyes, the genotype of a person with blue eyes is:","bb","BB","Bb","bB only"],
+['sc',"If B is the dominant allele for brown eyes and b is recessive, which genotypes give brown eyes?","BB or Bb","bb only","Bb only","none"],
+['sc',"A person with genotype Bb (brown eyes) is:","heterozygous","homozygous dominant","homozygous recessive","blue-eyed"],
+['sc',"In the eye colour table, individual D has two blue-eye gene copies. His eyes are blue because he is:","homozygous for the blue eye colour trait","heterozygous","homozygous for brown","dominant for brown"],
+['sc',"Which scientist conducted systematic experiments on pea plants in the nineteenth century to explain heredity?","Gregor Mendel","Charles Darwin","Louis Pasteur","Isaac Newton"],
+['sc',"Why did Mendel choose pea plants?","They have clear contrasting traits and pollination can be easily controlled","They grow in space","They are very large","They live for 100 years"],
+['sc',"Mendel concluded that inherited traits:","are transmitted according to systematic patterns, not randomly","appear randomly","never pass to offspring","are never dominant"],
+['sc',"In Mendel's crosses, plants were first made ___ for each trait.","purebred","hybrid","wild","sick"],
+['sc',"Which of these is a dominant trait in pea plants?","Tall stem","Short stem","White flowers","Wrinkled seeds"],
+['sc',"Which of these is a recessive trait in pea plants?","Green seed colour","Purple flower colour","Round seed shape","Tall stem"],
+['sc',"When two purebred individuals with contrasting traits are crossed, the first generation (F1) shows:","only the dominant trait (100%)","only the recessive trait","half of each trait","a new trait"],
+['sc',"When F1 individuals are crossed with each other, the second generation (F2) shows the dominant to recessive trait in a ratio of:","3 : 1","1 : 1","2 : 1","4 : 0"],
+['sc',"In genetic notation, the symbol F1 means:","the first generation","the first gamete","the female parent","the first father"],
+['sc',"In genetic notation, the letter P stands for:","parents","pollen","pea","punnett"],
+['sc',"In genetic notation, the letter G stands for:","gametes","genes","generation","genotype"],
+['sc',"A Punnett square is used to:","predict the possible genotypes and phenotypes of offspring from a certain mating","measure a magnetic field","count chromosomes","measure voltage"],
+['sc',"In a Punnett square, the gametes of one parent are written ___ across the top.","horizontally","vertically on the left","diagonally","in the corner only"],
+['sc',"Cross two hybrid yellow-seeded pea plants (Yy x Yy). What are the possible genotypes of the offspring?","YY, Yy, Yy, yy","YY, YY, yy, yy","Yy only","yy only"],
+['sc',"Cross Yy x Yy (Y = yellow dominant, y = green). What is the phenotype ratio of the offspring?","3 yellow : 1 green","1 yellow : 3 green","1 : 1","all yellow"],
+['sc',"Cross a purebred yellow (YY) with a purebred green (yy). The F1 generation genotype is:","Yy (all yellow)","YY","yy","Yy and yy"],
+['sc',"In pea plants, the allele for round seeds is dominant. The symbol used in the book for wrinkled seeds is:","r","R","w","W"],
+['sc',"In the book's table, the symbol for the yellow seed allele is:","Y","y","G","g"]);
+QU["Genetics is the science that studies:"]='su3';
+QU["Genetic material in human cells is a chemical substance called:"]='su3';
+QU["In a cell, which part contains the genetic material?"]='su3';
+QU["The DNA molecule coils around protein molecules to form thread-like structures called:"]='su3';
+QU["A gene is:"]='su3';
+QU["Which of these is controlled by genes in humans?"]='su3';
+QU["Inherited traits are passed from parents to offspring through genes carried by:"]='su3';
+QU["Gametes (sperm in male and ovum in female) are produced in the gonads through:"]='su3';
+QU["Each gamete contains how much of the genetic material?"]='su3';
+QU["During fertilization, the new individual receives:"]='su3';
+QU["Each copy of the same gene is called:"]='su3';
+QU["For each inherited trait, an individual usually receives how many alleles?"]='su3';
+QU["The allele that is expressed in the phenotype when two different alleles are present is the:"]='su3';
+QU["The allele that is completely masked by another allele is the:"]='su3';
+QU["When the dominant trait completely masks the contrasting trait, this is known as the principle of:"]='su3';
+QU["The inherited trait that appears in an individual and can be observed is the:"]='su3';
+QU["The genetic makeup of an individual (the types of alleles he or she carries) is the:"]='su3';
+QU["An individual with two identical alleles for a trait is:"]='su3';
+QU["An individual with two different alleles for a trait is:"]='su3';
+QU["In genetic notation, the dominant allele is represented by:"]='su3';
+QU["If B is the dominant allele for brown eyes and b is the recessive allele for blue eyes, the genotype of a person with blue eyes is:"]='su3';
+QU["If B is the dominant allele for brown eyes and b is recessive, which genotypes give brown eyes?"]='su3';
+QU["A person with genotype Bb (brown eyes) is:"]='su3';
+QU["In the eye colour table, individual D has two blue-eye gene copies. His eyes are blue because he is:"]='su3';
+QU["Which scientist conducted systematic experiments on pea plants in the nineteenth century to explain heredity?"]='su3';
+QU["Why did Mendel choose pea plants?"]='su3';
+QU["Mendel concluded that inherited traits:"]='su3';
+QU["In Mendel's crosses, plants were first made ___ for each trait."]='su3';
+QU["Which of these is a dominant trait in pea plants?"]='su3';
+QU["Which of these is a recessive trait in pea plants?"]='su3';
+QU["When two purebred individuals with contrasting traits are crossed, the first generation (F1) shows:"]='su3';
+QU["When F1 individuals are crossed with each other, the second generation (F2) shows the dominant to recessive trait in a ratio of:"]='su3';
+QU["In genetic notation, the symbol F1 means:"]='su3';
+QU["In genetic notation, the letter P stands for:"]='su3';
+QU["In genetic notation, the letter G stands for:"]='su3';
+QU["A Punnett square is used to:"]='su3';
+QU["In a Punnett square, the gametes of one parent are written ___ across the top."]='su3';
+QU["Cross two hybrid yellow-seeded pea plants (Yy x Yy). What are the possible genotypes of the offspring?"]='su3';
+QU["Cross Yy x Yy (Y = yellow dominant, y = green). What is the phenotype ratio of the offspring?"]='su3';
+QU["Cross a purebred yellow (YY) with a purebred green (yy). The F1 generation genotype is:"]='su3';
+QU["In pea plants, the allele for round seeds is dominant. The symbol used in the book for wrinkled seeds is:"]='su3';
+QU["In the book's table, the symbol for the yellow seed allele is:"]='su3';
+QS.push(['sc',"Who discovered that an electric current passing through a wire produces a magnetic field around it?","Hans Oersted","Isaac Newton","Michael Faraday's assistant","Albert Einstein"],
+['sc',"When current flows in a wire placed above a compass (Oersted's experiment), the compass needle:","deflects from its original direction","does not move","spins forever","melts"],
+['sc',"The phenomenon in which an electric current produces a magnetic field is called:","the magnetic effect of electric current","the heating effect of electric current","electric resistance","potential difference"],
+['sc',"What is a magnetic field?","The region around a magnet where the effects of its magnetic force can be detected","A kind of electric wire","The north pole only","A type of battery"],
+['sc',"A compass needle is:","a small, freely moving magnet that points toward the north","a piece of soft iron","a coil of wire","a type of bulb"],
+['sc',"An electromagnet consists of:","an insulated copper wire wound around a soft iron core","a bar of steel only","a battery only","a plastic rod"],
+['sc',"What happens to an electromagnet when the electric current stops?","It loses its magnetism","It becomes stronger","It becomes a permanent magnet","It explodes"],
+['sc',"An electromagnet is called a temporary magnet because:","it can be switched on or off by allowing or cutting the current","it is made of plastic","it only works at night","it breaks easily"],
+['sc',"The core of an electromagnet coil is made of soft iron because it is:","easily magnetized and demagnetized","very heavy","very cheap only","a good insulator"],
+['sc',"Which of these increases the strength of an electromagnet?","Increasing the number of turns in the coil","Decreasing the current","Removing the iron core","Using a shorter battery wire only"],
+['sc',"Which of these increases the strength of an electromagnet?","Increasing the electric current intensity through the coil","Switching the circuit off","Using a plastic core","Using fewer turns"],
+['sc',"In the electromagnet activity, the number of paper clips attracted is used as an indicator of:","the strength of the electromagnet","the voltage of the room","the colour of the wire","the weight of the battery"],
+['sc',"The operation of an electric bell is based on:","an electromagnet","a generator","a voltmeter","a thermometer"],
+['sc',"A conductor placed perpendicular to a magnetic field with current flowing through it is affected by:","a magnetic force","an electric charge only","a sound wave","no force"],
+['sc',"The simple direct-current (DC) motor consists of a coil of insulated copper wire free to rotate between the poles of:","a strong U-shaped permanent magnet","a battery","a bulb","a voltmeter"],
+['sc',"In a DC motor, the metal cylinder split into two insulated halves is called the:","commutator","rheostat","ammeter","switch"],
+['sc',"In a DC motor, what do the two graphite brushes do?","Pass electric current to the coil","Increase the circuit resistance","Generate a magnetic field","Reduce the rotation speed"],
+['sc',"An electric motor converts:","electrical energy into mechanical (kinetic) energy","mechanical energy into electrical energy","heat into light","light into sound"],
+['sc',"The torque on a motor coil increases by increasing:","the current, the number of coil turns, the coil area, or the magnetic field strength","only the colour of the coil","the length of the room","nothing"],
+['sc',"Which is an application of an electric motor?","Washing machine","Torch bulb","Magnet on a fridge","Compass"],
+['sc',"An electric generator converts:","mechanical energy into electrical energy","electrical energy into mechanical energy","light into heat","sound into light"],
+['sc',"The operating principle of an electric generator is:","generating an electromotive force in a coil when it rotates in a magnetic field","the heating effect of current","the magnetic effect of current only","burning fuel"],
+['sc',"As an electric current flows in a straight wire, it produces ___ around it.","a magnetic field","an electric potential difference","air currents","electric charges"],
+['sc',"Which statement describes a property of an electromagnet?","It loses its magnetism as soon as the current is switched off","It cannot lift heavy iron objects","Its strength cannot be controlled","It can attract non-magnetic materials"],
+['sc',"If a toy motor's shaft is rotated by hand and connected to an LED lamp, the lamp lights because the motor works as:","a generator","a battery","a voltmeter","a switch"]);
+QU["Who discovered that an electric current passing through a wire produces a magnetic field around it?"]='su2';QL["Who discovered that an electric current passing through a wire produces a magnetic field around it?"]='L:su2c';
+QU["When current flows in a wire placed above a compass (Oersted's experiment), the compass needle:"]='su2';QL["When current flows in a wire placed above a compass (Oersted's experiment), the compass needle:"]='L:su2c';
+QU["The phenomenon in which an electric current produces a magnetic field is called:"]='su2';QL["The phenomenon in which an electric current produces a magnetic field is called:"]='L:su2c';
+QU["What is a magnetic field?"]='su2';QL["What is a magnetic field?"]='L:su2c';
+QU["A compass needle is:"]='su2';QL["A compass needle is:"]='L:su2c';
+QU["An electromagnet consists of:"]='su2';QL["An electromagnet consists of:"]='L:su2c';
+QU["What happens to an electromagnet when the electric current stops?"]='su2';QL["What happens to an electromagnet when the electric current stops?"]='L:su2c';
+QU["An electromagnet is called a temporary magnet because:"]='su2';QL["An electromagnet is called a temporary magnet because:"]='L:su2c';
+QU["The core of an electromagnet coil is made of soft iron because it is:"]='su2';QL["The core of an electromagnet coil is made of soft iron because it is:"]='L:su2c';
+QU["Which of these increases the strength of an electromagnet?"]='su2';QL["Which of these increases the strength of an electromagnet?"]='L:su2c';
+QU["Which of these increases the strength of an electromagnet?"]='su2';QL["Which of these increases the strength of an electromagnet?"]='L:su2c';
+QU["In the electromagnet activity, the number of paper clips attracted is used as an indicator of:"]='su2';QL["In the electromagnet activity, the number of paper clips attracted is used as an indicator of:"]='L:su2c';
+QU["The operation of an electric bell is based on:"]='su2';QL["The operation of an electric bell is based on:"]='L:su2c';
+QU["A conductor placed perpendicular to a magnetic field with current flowing through it is affected by:"]='su2';QL["A conductor placed perpendicular to a magnetic field with current flowing through it is affected by:"]='L:su2c';
+QU["The simple direct-current (DC) motor consists of a coil of insulated copper wire free to rotate between the poles of:"]='su2';QL["The simple direct-current (DC) motor consists of a coil of insulated copper wire free to rotate between the poles of:"]='L:su2c';
+QU["In a DC motor, the metal cylinder split into two insulated halves is called the:"]='su2';QL["In a DC motor, the metal cylinder split into two insulated halves is called the:"]='L:su2c';
+QU["In a DC motor, what do the two graphite brushes do?"]='su2';QL["In a DC motor, what do the two graphite brushes do?"]='L:su2c';
+QU["An electric motor converts:"]='su2';QL["An electric motor converts:"]='L:su2c';
+QU["The torque on a motor coil increases by increasing:"]='su2';QL["The torque on a motor coil increases by increasing:"]='L:su2c';
+QU["Which is an application of an electric motor?"]='su2';QL["Which is an application of an electric motor?"]='L:su2c';
+QU["An electric generator converts:"]='su2';QL["An electric generator converts:"]='L:su2c';
+QU["The operating principle of an electric generator is:"]='su2';QL["The operating principle of an electric generator is:"]='L:su2c';
+QU["As an electric current flows in a straight wire, it produces ___ around it."]='su2';QL["As an electric current flows in a straight wire, it produces ___ around it."]='L:su2c';
+QU["Which statement describes a property of an electromagnet?"]='su2';QL["Which statement describes a property of an electromagnet?"]='L:su2c';
+QU["If a toy motor's shaft is rotated by hand and connected to an LED lamp, the lamp lights because the motor works as:"]='su2';QL["If a toy motor's shaft is rotated by hand and connected to an LED lamp, the lamp lights because the motor works as:"]='L:su2c';
 var EXMIN=20,exU=null,examMode=false;
 function exam(el){
  var bk=$('<button class="btn" style="margin-bottom:8px">← رجوع</button>');bk.onclick=function(){if(!exU)examMode=false;exU=null;render()};el.appendChild(bk);
@@ -1894,7 +2822,17 @@ function pts(el){
  var days=Object.keys(S.log).filter(function(k){return S.log[k]>0}).length,tot=S.tasks.filter(function(x){return x.done}).length;
  el.appendChild($('<div class="stats" style="margin-top:14px"><div class="stat"><b>'+S.pts+'</b>نقطة</div><div class="stat"><b>'+tot+'</b>مهمة خلصت</div><div class="stat"><b>'+days+'</b>يوم ذاكرت فيه</div><div class="stat"><b>'+Object.keys(S.units).filter(function(k){return S.units[k]}).length+'</b>وحدة خلصت</div></div>'));
  el.appendChild($('<div class="sub" style="margin-top:14px">مهمة = ١ نقطة، وحدة = ٥ نقط. البيانات محفوظة على موبايلك.</div>'));
+ prof3(el,days);rev3(el);badges3(el,days,tot);grades3(el);week3(el);
 }
+function rev3(el){var R=S.rd=S.rd||{},iv=[1,3,7,14],now=Date.now(),b=$('<div class="card" style="margin-top:14px"><div class="label">مراجعة اليوم</div></div>'),n=0;Object.keys(R).forEach(function(k){var r=R[k];if(!S.units[k]||r.st>=iv.length)return;if(now-r.t<iv[r.st]*864e5)return;n++;var nm=k.split('|').slice(1).join('|');var row=$('<div class="sub" dir="auto">'+esc(nm)+' <button class="btn" style="padding:2px 8px">راجعت ✓</button></div>');row.querySelector('button').onclick=function(){r.st++;r.t=Date.now();save();render()};b.appendChild(row)});if(!n)b.appendChild($('<div class="sub">مفيش مراجعة مستحقة. الدروس اللي تخلصها هتظهر هنا بعد يوم، ٣، ٧، ١٤ يوم.</div>'));el.appendChild(b)}
+function prof3(el,days){var pr=S.prof=S.prof||{n:'',a:'🙂',img:''};var b=$('<div class="card" style="margin-top:14px"><div class="label">ملفي</div></div>');var av=document.createElement('div');av.style.cssText='width:72px;height:72px;border-radius:50%;background:#eee;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden;margin:8px 0';if(pr.img){var im=document.createElement('img');im.src=pr.img;im.style.cssText='width:100%;height:100%;object-fit:cover';av.appendChild(im)}else av.textContent=pr.a;b.appendChild(av);
+ var n=$('<input placeholder="اسمك" maxlength="30" dir="auto" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;font-size:16px">');n.value=pr.n||'';n.onchange=function(){pr.n=n.value;save()};b.appendChild(n);
+ var r=$('<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"></div>');['🙂','😎','🦁','🚀','📚','⭐','🐱','⚽'].forEach(function(e){var x=$('<button class="btn">'+e+'</button>');x.onclick=function(){pr.a=e;pr.img='';save();render()};r.appendChild(x)});
+ var f=$('<input type="file" accept="image/*" style="display:none">');var ph=$('<button class="btn">📷 صورة</button>');ph.onclick=function(){f.click()};f.onchange=function(){var fl=f.files[0];if(!fl)return;var rd=new FileReader();rd.onload=function(){var i=new Image();i.onload=function(){var cv=document.createElement('canvas');cv.width=cv.height=160;var k=Math.max(160/i.width,160/i.height),w=i.width*k,h=i.height*k;cv.getContext('2d').drawImage(i,(160-w)/2,(160-h)/2,w,h);pr.img=cv.toDataURL('image/jpeg',0.7);save();render()};i.src=rd.result};rd.readAsDataURL(fl)};r.appendChild(ph);r.appendChild(f);b.appendChild(r);el.appendChild(b)}
+function badges3(el,days,tot){var u=Object.keys(S.units).filter(function(k){return S.units[k]}).length,st=streakNow();var B=[['🌱','أول نقطة',S.pts>=1],['🔟','١٠ نقط',S.pts>=10],['💯','١٠٠ نقطة',S.pts>=100],['🔥','٣ أيام ورا بعض',st>=3],['🔥🔥','٧ أيام ورا بعض',st>=7],['📘','أول وحدة',u>=1],['🏆','٥ وحدات',u>=5],['📅','٧ أيام مذاكرة',days>=7],['✅','٢٠ مهمة',tot>=20]];var b=$('<div class="card" style="margin-top:14px"><div class="label">الأوسمة ('+B.filter(function(x){return x[2]}).length+'/'+B.length+')</div></div>');B.forEach(function(x){b.appendChild($('<div class="sub" style="'+(x[2]?'':'opacity:.4')+'">'+x[0]+' '+x[1]+'</div>'))});el.appendChild(b)}
+function grades3(el){var G=S.grades=S.grades||[];var b=$('<div class="card" style="margin-top:14px"><div class="label">درجاتي</div></div>');var tp=0,tm=0;G.forEach(function(g,i){tp+=g.s;tm+=g.m;var r=$('<div class="sub" dir="auto">'+esc(g.sub)+' - '+esc(g.n)+': '+g.s+'/'+g.m+' <button class="btn" style="padding:2px 8px">✕</button></div>');r.querySelector('button').onclick=function(){G.splice(i,1);save();render()};b.appendChild(r)});if(tm)b.appendChild($('<div class="sub"><b>النسبة: '+Math.round(tp/tm*100)+'%</b></div>'));
+ var sub=$('<input placeholder="المادة" dir="auto" style="width:30%;padding:8px">'),nm=$('<input placeholder="الامتحان" dir="auto" style="width:30%;padding:8px">'),sc=$('<input type="number" placeholder="درجتك" style="width:18%;padding:8px">'),mx=$('<input type="number" placeholder="من" style="width:18%;padding:8px">'),ad=$('<button class="btn primary">إضافة</button>');ad.onclick=function(){var s1=+sc.value,m1=+mx.value;if(!sub.value||!(m1>0)||s1<0||s1>m1)return;G.push({sub:sub.value,n:nm.value,s:s1,m:m1});save();render()};[sub,nm,sc,mx,ad].forEach(function(x){b.appendChild(x)});el.appendChild(b)}
+function week3(el){var W=S.week=S.week||{};var D=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];var b=$('<div class="card" style="margin-top:14px"><div class="label">جدولي الأسبوعي</div></div>');D.forEach(function(d){var i=$('<input placeholder="'+d+': اكتب خطتك" dir="auto" style="width:100%;padding:8px;margin:3px 0;border-radius:8px;border:1px solid #ccc">');i.value=W[d]||'';i.onchange=function(){W[d]=i.value;save()};b.appendChild(i)});el.appendChild(b)}
 window.P3={S:S,save:save,QS:QS,$:$,esc:esc,streakNow:streakNow,render:render,tab:function(){return tab},setTab:function(t){tab=t;render()}};
 render();
 })();
@@ -1904,7 +2842,7 @@ import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,sendSignInLinkToEmail,isSignInWithEmailLink,signInWithEmailLink,onAuthStateChanged,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {getFirestore,doc,getDoc,setDoc,updateDoc,runTransaction,collection,query,where,orderBy,limit,getDocs,addDoc} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 var app=initializeApp({"apiKey":"AIzaSyBH-I08sPROaKlXwK6m-1-eDFYFf9pRPfw","authDomain":"prep3-plus.firebaseapp.com","projectId":"prep3-plus","storageBucket":"prep3-plus.firebasestorage.app","messagingSenderId":"704839763121","appId":"1:704839763121:web:2aee57dc66b7ad2f190e90"}),auth=getAuth(app),db=getFirestore(app);
-var P=window.P3,me=null,prof=null,msg='',view='lb',playing=null,ready=false;
+var P=window.P3,me=null,prof=null,msg='',view='lb',playing=null,ready=false,chatWith=null,chatTimer=null;
 function $(h){return P.$(h)}function esc(t){return P.esc(t)}
 function again(){if(P.tab()==='soc')P.render()}
 var CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -1936,16 +2874,37 @@ function play(el){var d=playing,i=0,sc=0,box=$('<div></div>');el.appendChild($('
  async function fin(){var k=d.a===me.uid?'aScore':'bScore',o={};o[k]=sc;try{await updateDoc(doc(db,'duels',d.id),o);msg='سجّلت نتيجتك: '+sc+'/'+qs.length}catch(e){msg=errTxt(e)}playing=null;again()}
  function show(){box.innerHTML='';if(i>=qs.length){box.appendChild($('<div class="sub">بسجّل…</div>'));fin();return}var q=qs[i],ch=q.slice(2).map(function(t,k){return[Math.random(),t,k===0]}).sort(function(a,b){return a[0]-b[0]}),done=false;box.appendChild($('<div class="sub">سؤال '+(i+1)+' من '+qs.length+'</div>'));box.appendChild($('<div class="card"><b dir="auto">'+esc(q[1])+'</b></div>'));ch.forEach(function(c){var r=$('<button class="row"><span class="tx" dir="auto">'+esc(c[1])+'</span></button>');r.onclick=function(){if(done)return;done=true;if(c[2])sc++;i++;show()};box.appendChild(r)})}
  if(qs.length<d.qs.length){box.appendChild($('<div class="sub">النسخة عندك قديمة، حدّث الصفحة.</div>'));return}show()}
+
+function cidOf(u){return [me.uid,u].sort().join('_')}
+function seenK(c){return 'p3.seen.'+c}
+async function lastMsg(c){try{var q=await getDocs(query(collection(db,'chats',c,'messages'),orderBy('t','desc'),limit(1)));return q.docs.length?q.docs[0].data():null}catch(e){return null}}
+async function drawChats(box){box.innerHTML='<div class="sub">بحمّل…</div>';try{var fl=await friends();box.innerHTML='';box.appendChild($('<div class="sub">شات نص وصور صغيرة ورسائل صوت قصيرة مع أصحابك. (الفيديو مش متاح في النسخة المجانية.) لازم إنت وصاحبك تضيفوا بعض بالكود الاتنين.</div>'));if(!fl.length){box.appendChild($('<div class="sub">ضيف صاحب بالكود الأول.</div>'));return}
+ for(var f of fl){var c=cidOf(f.uid),lm=await lastMsg(c),un=lm&&lm.from!==me.uid&&lm.t>(+localStorage.getItem(seenK(c))||0);var NK=JSON.parse(localStorage.getItem('p3.nick')||'{}');var b=$('<button class="row"><span class="tx" dir="auto">💬 '+esc(NK[f.uid]||f.username)+(un?' 🔴':'')+'</span><span class="nk" style="padding:4px">✏️</span></button>');b.querySelector('.nk').onclick=function(e){e.stopPropagation();var v=prompt('اسم مستعار لـ '+f.username,NK[f.uid]||'');if(v===null)return;if(v.trim())NK[f.uid]=v.trim();else delete NK[f.uid];localStorage.setItem('p3.nick',JSON.stringify(NK));drawChats(box)};(function(f){b.onclick=function(){chatWith=f;again()}})(f);box.appendChild(b)}}catch(e){box.innerHTML='<div class="sub">'+esc(errTxt(e))+'</div>'}}
+function fileToImg(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=640,k=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);var q=0.6,d=cv.toDataURL('image/jpeg',q);while(d.length>300000&&q>0.2){q-=0.1;d=cv.toDataURL('image/jpeg',q)}cb(d.length>380000?null:d)};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(file)}
+function drawChat(el){var f=chatWith,c=cidOf(f.uid),rec=null,chunks=[],recT=null;clearInterval(chatTimer);
+ var top=$('<div style="display:flex;gap:8px;align-items:center"><button class="btn" id="chb">← رجوع</button><b dir="auto">'+esc(f.username)+'</b></div>');el.appendChild(top);
+ var list=$('<div id="chl" style="margin:10px 0;max-height:55vh;overflow:auto"></div>');el.appendChild(list);
+ var st=$('<div class="sub" id="chs"></div>');el.appendChild(st);
+ var inp=$('<input placeholder="اكتب رسالة" maxlength="1000" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px" dir="auto">');el.appendChild(inp);
+ var row=$('<div style="display:flex;gap:6px;margin-top:6px"></div>');var bs=$('<button class="btn primary" style="flex:2">إرسال</button>'),bi=$('<button class="btn" style="flex:1">📷</button>'),bv=$('<button class="btn" style="flex:1">🎤</button>'),fi=$('<input type="file" accept="image/*" style="display:none">');[bs,bi,bv,fi].forEach(function(x){row.appendChild(x)});el.appendChild(row);
+ function send(o){o.from=me.uid;o.t=Date.now();return addDoc(collection(db,'chats',c,'messages'),o).then(function(){st.textContent='';load()}).catch(function(e){st.textContent=errTxt(e)})}
+ async function load(){try{var q=await getDocs(query(collection(db,'chats',c,'messages'),orderBy('t','desc'),limit(60)));var ms=q.docs.map(function(d){return d.data()}).reverse();var atEnd=list.scrollTop+list.clientHeight>=list.scrollHeight-40;list.innerHTML='';ms.forEach(function(m){var mine=m.from===me.uid,b=$('<div style="margin:6px 0;display:flex;justify-content:'+(mine?'flex-start':'flex-end')+'"></div>');var bb=document.createElement('div');bb.style.cssText='max-width:80%;padding:8px 12px;border-radius:14px;background:'+(mine?'#dcf8c6':'#eee')+';word-break:break-word';bb.dir='auto';if(m.kind==='img'&&m.data){var im=document.createElement('img');im.src=m.data;im.style.cssText='max-width:100%;border-radius:10px';bb.appendChild(im)}else if(m.kind==='voice'&&m.data){var au=document.createElement('audio');au.controls=true;au.src=m.data;au.style.maxWidth='100%';bb.appendChild(au)}else bb.textContent=m.text||'';if(m.t){var tm=document.createElement('div');tm.className='sub';tm.style.fontSize='11px';tm.textContent=new Date(m.t).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});bb.appendChild(tm)}b.appendChild(bb);list.appendChild(b)});if(!ms.length)list.innerHTML='<div class="sub">ابدأ المحادثة.</div>';if(ms.length){localStorage.setItem(seenK(c),String(ms[ms.length-1].t))}if(atEnd||!list.dataset.s){list.scrollTop=list.scrollHeight;list.dataset.s=1}}catch(e){st.textContent=errTxt(e)}}
+ top.querySelector('#chb').onclick=function(){clearInterval(chatTimer);chatWith=null;again()};
+ bs.onclick=function(){var t=inp.value.trim();if(!t)return;inp.value='';send({text:t,kind:'t'})};inp.onkeydown=function(e){if(e.key==='Enter')bs.onclick()};
+ bi.onclick=function(){fi.click()};fi.onchange=function(){var fl=fi.files[0];if(!fl)return;st.textContent='بجهّز الصورة…';fileToImg(fl,function(d){if(!d){st.textContent='الصورة كبيرة أو مش مدعومة.';return}send({text:'',kind:'img',data:d})})};
+ bv.onclick=async function(){if(rec){rec.stop();return}try{var ms=await navigator.mediaDevices.getUserMedia({audio:true});var mt=window.MediaRecorder&&MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/webm;codecs=opus':'';rec=new MediaRecorder(ms,mt?{mimeType:mt,audioBitsPerSecond:24000}:{audioBitsPerSecond:24000});chunks=[];rec.ondataavailable=function(e){chunks.push(e.data)};rec.onstop=function(){clearTimeout(recT);ms.getTracks().forEach(function(t){t.stop()});var bl=new Blob(chunks,{type:rec.mimeType||'audio/webm'});rec=null;bv.textContent='🎤';var r=new FileReader();r.onload=function(){if(r.result.length>380000){st.textContent='الرسالة الصوتية طويلة. خليها أقصر.';return}send({text:'',kind:'voice',data:r.result})};r.readAsDataURL(bl)};rec.start();bv.textContent='⏹ إرسال';st.textContent='بسجّل… (حد أقصى ٣٠ ثانية)';recT=setTimeout(function(){if(rec)rec.stop()},30000)}catch(e){st.textContent='مفيش إذن للمايك.'}};
+ load();chatTimer=setInterval(function(){if(!document.body.contains(list)){clearInterval(chatTimer);return}load()},5000)}
 function render(el){
  if(!ready){el.appendChild($('<h1>الأصحاب</h1>'));el.appendChild($('<div class="sub">بحمّل…</div>'));return}
  el.appendChild($('<h1>الأصحاب والتحدي</h1>'));if(msg){el.appendChild($('<div class="card" dir="auto">'+esc(msg)+'</div>'));}
  if(!me){el.appendChild($('<div class="sub">سجّل بإيميلك علشان تعمل يوزر نيم وكود وتتحدى أصحابك. هيجيلك لينك على الإيميل، دوس عليه وخلاص (مفيش باسورد).</div>'));var i=$('<input type="email" placeholder="الإيميل" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px" dir="ltr">');var b=$('<button class="btn primary" style="width:100%">ابعت لينك الدخول</button>');b.onclick=async function(){var e=i.value.trim();if(!e)return;try{await sendSignInLinkToEmail(auth,e,{url:location.origin+location.pathname,handleCodeInApp:true});localStorage.setItem('prep3.email',e);msg='بعتّ اللينك على '+e+'. افتحه من نفس الموبايل (شوف السبام كمان).'}catch(x){msg=errTxt(x)}again()};el.appendChild(i);el.appendChild(b);return}
  if(!prof){el.appendChild($('<div class="sub">اختار يوزر نيم (حروف إنجليزي وأرقام و _). محدش تاني هيقدر ياخده.</div>'));var i2=$('<input placeholder="username" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px" dir="ltr">');var b2=$('<button class="btn primary" style="width:100%">احجز اليوزر نيم</button>');b2.onclick=function(){claim(i2.value)};el.appendChild(i2);el.appendChild(b2);return}
  if(playing){play(el);return}
+ if(chatWith){drawChat(el);return}
  el.appendChild($('<div class="card"><b dir="auto">'+esc(prof.username)+'</b><div class="sub">كودك: <b style="font-size:20px;letter-spacing:2px">'+esc(prof.code)+'</b> (ابعته لصاحبك)</div></div>'));
  var fi=$('<input placeholder="كود صاحبك" style="width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px" dir="ltr">');var fb=$('<button class="btn" style="width:100%">ضيف صاحب بالكود</button>');fb.onclick=function(){addFriend(fi.value)};el.appendChild(fi);el.appendChild(fb);
- var sg=$('<div class="seg"></div>');[['lb','ترتيب الأصحاب'],['gl','الأعلى نقط'],['du','التحديات']].forEach(function(o){var x=$('<button>'+o[1]+'</button>');x.setAttribute('aria-pressed',o[0]===view);x.onclick=function(){view=o[0];msg='';again()};sg.appendChild(x)});el.appendChild(sg);
- var box=$('<div></div>');el.appendChild(box);if(view==='du')drawDuels(box);else drawLB(box,view==='lb'?'fr':'gl');
+ var sg=$('<div class="seg"></div>');[['lb','ترتيب الأصحاب'],['gl','الأعلى نقط'],['du','التحديات'],['ch','💬 الشات']].forEach(function(o){var x=$('<button>'+o[1]+'</button>');x.setAttribute('aria-pressed',o[0]===view);x.onclick=function(){view=o[0];msg='';again()};sg.appendChild(x)});el.appendChild(sg);
+ var box=$('<div></div>');el.appendChild(box);if(view==='du')drawDuels(box);else if(view==='ch')drawChats(box);else drawLB(box,view==='lb'?'fr':'gl');
  var so=$('<button class="btn" style="width:100%;margin-top:14px">تسجيل خروج</button>');so.onclick=function(){signOut(auth)};el.appendChild(so);
  msg='';sync()}
 window.social={render:render};
