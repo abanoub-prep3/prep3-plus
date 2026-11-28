@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f1">
+<title>Prep 3 Plus - كمّل الدخول</title>
+<style>
+:root{--page:#f7f5f1;--ink:#251f21;--mut:#585254}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:24px;display:flex;justify-content:center}
+.wrap{max-width:400px;width:100%;text-align:center}
+.ico{font-size:52px;line-height:1}
+h1{font-size:21px;margin:10px 0 6px}
+.sub{color:var(--mut);font-size:14px;line-height:1.6}
+.btn{display:block;width:100%;min-height:52px;line-height:52px;border-radius:12px;border:0;font:inherit;font-size:17px;font-weight:600;text-decoration:none;cursor:pointer;margin-top:14px;padding:0 14px}
+.primary{background:#251f21;color:#fff}
+.ghost{background:#fff;color:#251f21;border:1px solid #d8d3cd;font-weight:500;font-size:15px;min-height:46px;line-height:44px}
+.hide{display:none}
+#link{width:100%;margin-top:10px;padding:10px;border:1px solid #ccc;border-radius:10px;font-size:12px;direction:ltr;text-align:left;background:#fff;color:#333;word-break:break-all;font-family:ui-monospace,monospace}
+.note{margin-top:16px;font-size:12.5px;color:var(--mut);line-height:1.7}
+</style></head>
+<body>
+<div class="wrap">
+  <div class="ico">📚</div>
+  <h1 id="title">كمّل الدخول جوه التطبيق</h1>
+  <div class="sub" id="msg">بنجهّز اللينك…</div>
+  <a class="btn primary hide" id="open" href="#">افتح التطبيق وكمّل الدخول</a>
+  <button class="btn ghost hide" id="copy" type="button">انسخ اللينك (لو الزرار اللي فوق مفتحش التطبيق)</button>
+  <a class="btn ghost hide" id="web" href="#">أو كمّل على الموقع من المتصفح</a>
+  <a class="btn ghost hide" id="dl" href="app.html">التطبيق مش متثبت؟ نزّله من هنا</a>
+  <div class="note hide" id="note">بعد ما تنسخ اللينك: افتح تطبيق Prep 3 Plus، وفي شاشة الدخول دوس «عندك لينك الدخول؟ الصقه هنا» والصقه.</div>
+</div>
+<script>
+(function(){
+  var p = new URLSearchParams(location.search || '');
+  var apiKey = p.get('apiKey') || '', oob = p.get('oobCode') || '', mode = p.get('mode') || '';
+  var msg = document.getElementById('msg');
+  var inApp = /Prep3PlusApp/.test(navigator.userAgent || '');
+
+  // Opened inside the app's WebView (verified app link): hand straight to the app.
+  if (inApp && oob) { location.replace('index.html' + location.search); return; }
+
+  if (!oob || !apiKey) {
+    document.getElementById('title').textContent = 'اللينك ناقص';
+    msg.textContent = 'اللينك اللي فتحته مش كامل. ارجع للتطبيق وابعت لينك دخول جديد.';
+    document.getElementById('dl').classList.remove('hide');
+    return;
+  }
+  if (mode && ['signin','resetpassword'].indexOf(mode.toLowerCase()) < 0) {
+    document.getElementById('title').textContent = 'اللينك ده مش لينك دخول';
+    msg.textContent = 'ده لينك ' + mode + '. افتحه من المتصفح.';
+    document.getElementById('web').classList.remove('hide');
+    document.getElementById('web').setAttribute('href', 'index.html' + location.search);
+    return;
+  }
+
+  var deep = 'prep3plus://signin' + (location.search || '');
+  var open = document.getElementById('open');
+  open.setAttribute('href', deep);
+  open.classList.remove('hide');
+  document.getElementById('copy').classList.remove('hide');
+  document.getElementById('dl').classList.remove('hide');
+  document.getElementById('note').classList.remove('hide');
+  var web = document.getElementById('web');
+  web.classList.remove('hide');
+  web.setAttribute('href', 'index.html' + location.search);
+  msg.innerHTML = 'دوس الزرار اللي تحت. لو المتصفح سألك تفتح التطبيق، وافق.';
+
+  document.getElementById('copy').onclick = function () {
+    var t = location.href, b = this;
+    function done(ok) { b.textContent = ok ? 'اتنسخ ✓ الصقه في التطبيق' : 'متنسخش، اعمله نسخ يدوي من الشريط'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function(){done(true);}, function(){done(false);});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand('copy')); } catch (e) { done(false); }
+      document.body.removeChild(ta);
+    }
+  };
+})();
+</script>
+</body></html>
